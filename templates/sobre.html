@@ -113,13 +113,13 @@
             <h2>Ficou com alguma dúvida?</h2>
 
             <p>
-                Fale com a gente pelo WhatsApp (45) 99807-6217 ou pelo e-mail
-                buenor877@gmail.com. Será um prazer ajudar.
+                Fale com a gente pelo WhatsApp {{ loja.telefone }} ou pelo e-mail
+                {{ loja.email }}. Será um prazer ajudar.
             </p>
 
             <div class="sobre-botoes">
 
-                <a href="https://wa.me/5545998076217?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bueno%20TEC."
+                <a href="https://wa.me/{{ loja.whatsapp }}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bueno%20TEC."
                     class="botao-whatsapp" target="_blank" rel="noopener">
                     Chamar no WhatsApp
                 </a>

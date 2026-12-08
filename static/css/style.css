@@ -80,6 +80,9 @@ textarea {
 ========================= */
 
 .cabecalho-principal {
+    position: sticky;
+    top: 0;
+    z-index: 900;
     width: 100%;
     background-color: var(--bg-cards);
     border-bottom: 1px solid #252a33;
@@ -197,7 +200,7 @@ textarea {
     position: absolute;
     top: calc(100% + 10px);
     right: 0;
-    width: 320px;
+    width: min(320px, calc(100vw - 24px));
     padding: 20px;
     background-color: var(--bg-cards);
     border: 1px solid #303640;
@@ -214,11 +217,7 @@ textarea {
    MENU DE NAVEGAÇÃO
 ========================= */
 
-/* =========================
-   MENU DE NAVEGAÇÃO
-========================= */
-
-header nav {
+.menu-principal {
     width: 100%;
     display: flex;
     justify-content: center;
@@ -491,94 +490,6 @@ header nav {
 }
 
 /* =========================
-   OFERTAS
-========================= */
-
-.ofertas {
-    padding: 60px var(--margem-lateral);
-}
-
-.grade-ofertas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card-oferta {
-    position: relative;
-    background-color: var(--bg-cards);
-    border: 1px solid #252a33;
-    border-radius: 10px;
-    overflow: hidden;
-    transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.card-oferta:hover {
-    transform: translateY(-5px);
-    border-color: var(--azul-logo);
-}
-
-.imagem-oferta {
-    width: 100%;
-    height: 220px;
-    background-color: #ffffff;
-}
-
-.imagem-oferta img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.desconto {
-    position: absolute;
-    top: 15px;
-    left: 15px;
-    padding: 6px 10px;
-    border-radius: 5px;
-    background-color: var(--azul-logo);
-    color: #ffffff;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.informacoes-oferta {
-    padding: 20px;
-}
-
-.marca-oferta {
-    color: var(--texto-mutado);
-    margin-bottom: 10px;
-}
-
-.preco-antigo {
-    color: var(--texto-mutado);
-    text-decoration: line-through;
-    font-size: 14px;
-}
-
-.preco-oferta {
-    font-size: 24px;
-    font-weight: bold;
-    margin: 5px 0 15px;
-}
-
-.botao-oferta {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--azul-logo);
-    color: #ffffff;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.botao-oferta:hover {
-    background-color: var(--azul-hover);
-}
-
-/* =========================
    SOBRE A LOJA
 ========================= */
 
@@ -667,37 +578,6 @@ header nav {
     margin-bottom: 25px;
 }
 
-.formulario-newsletter {
-    display: flex;
-    max-width: 600px;
-    margin: 0 auto;
-    gap: 10px;
-}
-
-.formulario-newsletter input {
-    flex: 1;
-    padding: 12px 16px;
-    border: 1px solid #303640;
-    border-radius: 6px;
-    background-color: var(--bg-principal);
-    color: var(--texto-claro);
-    outline: none;
-}
-
-.formulario-newsletter button {
-    padding: 12px 25px;
-    border: none;
-    border-radius: 6px;
-    background-color: var(--azul-logo);
-    color: #ffffff;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.formulario-newsletter button:hover {
-    background-color: var(--azul-hover);
-}
-
 /* =========================
    RODAPÉ
 ========================= */
@@ -772,7 +652,7 @@ header nav {
 }
 
 .carrinho-itens {
-    max-height: 260px;
+    max-height: min(260px, 45vh);
     overflow-y: auto;
     margin-bottom: 15px;
 }
@@ -1129,19 +1009,13 @@ header nav {
    CABEÇALHOS DAS SEÇÕES (centralizados)
 ========================= */
 
-.cabecalho-produtos,
-.cabecalho-ofertas {
+.cabecalho-produtos {
     margin-bottom: 35px;
     text-align: center;
 }
 
-.cabecalho-produtos .titulo-secao,
-.cabecalho-ofertas .titulo-secao {
+.cabecalho-produtos .titulo-secao {
     margin-bottom: 15px;
-}
-
-.cabecalho-ofertas p {
-    color: var(--texto-mutado);
 }
 
 .ver-todos-produtos {
@@ -1165,11 +1039,9 @@ header nav {
 ========================= */
 
 .botao-adicionar,
-.botao-oferta,
 .botao-finalizar,
 .botao-banner,
 .botao-whatsapp,
-.formulario-newsletter button,
 .formulario-contato button {
     font-family: var(--fonte-titulo);
     font-size: 17px;
@@ -1181,23 +1053,8 @@ header nav {
     font-size: 28px;
 }
 
-.preco-oferta {
-    font-family: var(--fonte-titulo);
-    font-size: 32px;
-}
-
-.desconto {
-    font-family: var(--fonte-titulo);
-    font-size: 16px;
-}
-
-.informacoes-produto h3,
-.informacoes-oferta h3 {
+.informacoes-produto h3 {
     font-size: 20px;
-}
-
-.informacoes-oferta h3 {
-    margin-bottom: 4px;
 }
 
 .carrinho-menu h3 {
@@ -1346,10 +1203,6 @@ header nav {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .grade-ofertas {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
     .grade-diferenciais {
         grid-template-columns: 1fr;
     }
@@ -1365,30 +1218,6 @@ header nav {
 
 @media (max-width: 600px) {
 
-    .cabecalho-principal {
-        padding: 15px 4%;
-        gap: 15px;
-    }
-
-    .logo-site {
-        width: 200px;
-        height: 62px;
-    }
-
-    .cabecalho-principal nav {
-        gap: 15px;
-        flex-wrap: wrap;
-        margin-top: 15px;
-    }
-
-    .cabecalho-principal nav a {
-        font-size: 14px;
-    }
-
-    .carrinho-menu {
-        width: 290px;
-    }
-
     .banner-principal {
         min-height: 280px;
         padding: 40px 5%;
@@ -1402,23 +1231,8 @@ header nav {
         font-size: 16px;
     }
 
-    .grade-produtos,
-    .grade-ofertas {
-        grid-template-columns: 1fr;
-    }
-
-    .menu-centralizado {
-        flex-wrap: wrap;
-        row-gap: 10px;
-    }
-
-    .menu-centralizado li+li {
-        border-left: none;
-    }
-
-    .menu-centralizado a {
-        padding: 0 12px;
-        font-size: 15px;
+    .grade-produtos {
+        gap: 10px;
     }
 
     /* carrinho só com ícone e número, para caber ao lado da logo */
@@ -1453,13 +1267,8 @@ header nav {
         font-size: 30px;
     }
 
-    .imagem-produto,
-    .imagem-oferta {
-        height: 200px;
-    }
-
-    .formulario-newsletter {
-        flex-direction: column;
+    .imagem-produto {
+        height: 150px;
     }
 
     .rodape-conteudo {
@@ -1533,7 +1342,7 @@ header nav {
 
 
 /* =========================
-   FILTRO DE CATEGORIAS, SELO "EXEMPLO" E SEM RESULTADOS
+   FILTRO DE CATEGORIAS E SEM RESULTADOS
 ========================= */
 
 .filtros-categorias {
@@ -1571,17 +1380,6 @@ header nav {
     position: relative;
 }
 
-.selo-exemplo {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 3px 10px;
-    border-radius: 999px;
-    background-color: rgba(13, 15, 18, 0.85);
-    color: var(--texto-mutado);
-    font-size: 12px;
-}
-
 .sem-resultados {
     text-align: center;
     color: var(--texto-mutado);
@@ -1590,4 +1388,276 @@ header nav {
 
 .sem-resultados p {
     margin-bottom: 20px;
+}
+
+
+/* =========================
+   AJUSTES GERAIS
+========================= */
+
+/* garante que o atributo "hidden" esconde mesmo os cards */
+[hidden] {
+    display: none !important;
+}
+
+/* links internos (ex.: #categorias) não ficam atrás do cabeçalho fixo */
+section[id] {
+    scroll-margin-top: 110px;
+}
+
+.informacoes-produto h3 a:hover {
+    color: var(--azul-logo);
+}
+
+.botao-ver-mais {
+    display: block;
+    margin: 30px auto 0;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+
+/* =========================
+   AVISO "adicionado ao carrinho"
+========================= */
+
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 1100;
+    width: max-content;
+    max-width: calc(100vw - 32px);
+    padding: 12px 18px;
+    border: 1px solid var(--azul-logo);
+    border-radius: 8px;
+    background-color: var(--bg-cards);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    font-size: 14px;
+    text-align: center;
+    transform: translateX(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+.aviso.visivel {
+    opacity: 1;
+    visibility: visible;
+}
+
+
+/* =========================
+   PÁGINA DE UM PRODUTO
+========================= */
+
+.pagina-produto {
+    padding: 30px var(--margem-lateral) 0;
+}
+
+.voltar {
+    margin-bottom: 20px;
+    color: var(--azul-logo);
+    font-weight: 600;
+}
+
+.produto-detalhe {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.produto-foto {
+    border-radius: 10px;
+    background-color: #ffffff;
+}
+
+.produto-foto img {
+    display: block;
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+}
+
+.produto-dados {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.produto-dados h1 {
+    font-size: 32px;
+}
+
+.produto-dados .preco-produto {
+    margin: 0;
+    font-size: 36px;
+}
+
+.produto-descricao {
+    color: var(--texto-mutado);
+}
+
+.produto-dados .botao-secundario {
+    text-align: center;
+}
+
+
+/* =========================
+   CELULAR: ajustes de uso com o dedo
+========================= */
+
+@media (max-width: 600px) {
+
+    /* cabeçalho em uma linha só: logo, busca e carrinho */
+    .cabecalho-principal {
+        flex-wrap: nowrap;
+        gap: 8px;
+        padding: 10px 12px;
+    }
+
+    .logo-link {
+        flex-shrink: 0;
+    }
+
+    .logo-site {
+        width: 96px;
+        height: 32px;
+    }
+
+    .busca-container {
+        order: 0;
+        min-width: 0;
+        width: auto;
+    }
+
+    .busca-container input {
+        padding: 9px 10px;
+        font-size: 16px; /* menor que isso o iPhone dá zoom ao digitar */
+    }
+
+    .botao-busca {
+        padding: 9px 11px;
+    }
+
+    .carrinho-header {
+        gap: 6px;
+        padding: 9px 10px;
+    }
+
+    /* o painel do carrinho ocupa a largura da tela */
+    .carrinho-wrapper {
+        position: static;
+    }
+
+    .carrinho-menu {
+        top: 100%;
+        left: 12px;
+        right: 12px;
+        width: auto;
+    }
+
+    .controles-quantidade button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .remover-produto {
+        padding: 8px 0;
+    }
+
+    /* menu em uma linha; no celular, a logo já leva para a página inicial */
+    .item-inicio {
+        display: none !important;
+    }
+
+    .menu-principal,
+    .filtros-categorias {
+        scrollbar-width: none;
+    }
+
+    .menu-principal {
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding: 0 4px;
+    }
+
+    .menu-centralizado {
+        flex-wrap: nowrap;
+        margin: 0 auto;
+    }
+
+    .menu-centralizado li+li {
+        border-left: none;
+    }
+
+    .menu-centralizado a {
+        padding: 12px 10px;
+        font-size: 15px;
+        white-space: nowrap;
+    }
+
+    /* categorias da página de produtos também em uma linha */
+    .filtros-categorias {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        margin-bottom: 20px;
+        padding-bottom: 8px;
+    }
+
+    .chip-categoria {
+        flex-shrink: 0;
+        padding: 10px 16px;
+    }
+
+    /* produtos em duas colunas, com menos texto */
+    .produtos-destaque {
+        padding: 30px 12px;
+    }
+
+    .cabecalho-pagina {
+        margin-bottom: 20px;
+    }
+
+    .grade-produtos {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grade-produtos .informacoes-produto {
+        padding: 10px;
+    }
+
+    .grade-produtos .informacoes-produto h3 {
+        font-size: 16px;
+    }
+
+    .grade-produtos .marca-produto,
+    .grade-produtos .descricao-produto,
+    .grade-produtos .texto-longo {
+        display: none;
+    }
+
+    .grade-produtos .preco-produto {
+        margin-bottom: 8px;
+        font-size: 22px;
+    }
+
+    .produto-detalhe {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .produto-dados h1 {
+        font-size: 26px;
+    }
+
+    .aviso {
+        bottom: 12px;
+    }
+
+    .rodape-coluna li a {
+        padding: 8px 0;
+    }
 }

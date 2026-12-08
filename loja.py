@@ -1,0 +1,16 @@
+"""Dados da loja que aparecem no site. Altere só aqui.
+
+DOCUMENTO e ENDERECO são exigidos de loja virtual (Decreto 7.962/2013).
+Enquanto estiverem vazios, o site não mostra essas linhas.
+Tudo o que for escrito aqui fica público, inclusive no GitHub.
+"""
+
+LOJA = {
+    "nome": "Bueno TEC",
+    "responsavel": "",   # nome completo ou razão social
+    "documento": "",     # CNPJ ou CPF
+    "endereco": "",      # rua, número, cidade, estado e CEP
+    "telefone": "(45) 99807-6217",
+    "whatsapp": "5545998076217",
+    "email": "buenor877@gmail.com",
+}
