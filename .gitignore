@@ -16,3 +16,6 @@ Thumbs.db
 # Segredos (nunca enviar ao GitHub)
 .env
 *.db
+
+# Testes
+.pytest_cache/

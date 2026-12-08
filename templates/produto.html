@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ p.nome }} | Bueno Tec{% endblock %}
+
+{% block descricao %}{{ p.descricao }}{% endblock %}
+
+{% block imagem_compartilhar %}{{ url_for('static', filename='imagens/' ~ p.imagem, _external=True) }}{% endblock %}
+
+{% block conteudo %}
+
+    {% from "_componentes.html" import card_produto %}
+
+    <article class="pagina-produto">
+
+        <p class="voltar">
+            <a href="{{ url_for('produtos', categoria=p.categoria) }}">← Ver mais em {{ p.categoria }}</a>
+        </p>
+
+        <div class="produto-detalhe">
+
+            <div class="produto-foto">
+                <img src="{{ url_for('static', filename='imagens/' ~ p.imagem) }}" alt="{{ p.nome }}">
+            </div>
+
+            <div class="produto-dados">
+
+                <h1>{{ p.nome }}</h1>
+
+                {% if p.marca %}
+                <p class="marca-produto">{{ p.marca }}</p>
+                {% endif %}
+
+                <strong class="preco-produto">{{ p.preco | brl }}</strong>
+
+                <p class="produto-descricao">{{ p.descricao }}</p>
+
+                <button type="button" class="botao-adicionar" data-id="{{ p.id }}">
+                    Adicionar ao carrinho
+                </button>
+
+                <a class="botao-secundario"
+                    href="https://wa.me/{{ loja.whatsapp }}?text={{ ('Olá! Tenho uma dúvida sobre o produto: ' ~ p.nome) | urlencode }}"
+                    target="_blank" rel="noopener">
+                    Perguntar no WhatsApp
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+    {% if parecidos %}
+    <section class="produtos-destaque">
+
+        <h2 class="titulo-secao">Você também pode gostar</h2>
+
+        <div class="grade-produtos">
+            {% for outro in parecidos %}
+            {{ card_produto(outro) }}
+            {% endfor %}
+        </div>
+
+    </section>
+    {% endif %}
+
+{% endblock %}

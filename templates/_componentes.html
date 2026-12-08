@@ -1,21 +1,19 @@
 {# =========================================================
    PEÇAS REUTILIZÁVEIS
    O card de produto é desenhado aqui, uma vez só.
-   A home e a página Produtos usam este mesmo desenho.
 ========================================================= #}
 
 {% macro card_produto(p, mostrar_descricao=False) %}
 <article class="card-produto">
 
-    <div class="imagem-produto">
+    <a href="{{ url_for('produto', id_produto=p.id) }}" class="imagem-produto">
         <img src="{{ url_for('static', filename='imagens/' ~ p.imagem) }}" alt="{{ p.nome }}" loading="lazy">
-        {% if p.exemplo %}<span class="selo-exemplo">Exemplo</span>{% endif %}
-    </div>
+    </a>
 
     <div class="informacoes-produto">
 
         <h3>
-            {{ p.nome }}
+            <a href="{{ url_for('produto', id_produto=p.id) }}">{{ p.nome }}</a>
         </h3>
 
         {% if p.marca %}
@@ -38,8 +36,8 @@
             {{ p.preco | brl }}
         </strong>
 
-        <button type="button" class="botao-adicionar">
-            Adicionar ao carrinho
+        <button type="button" class="botao-adicionar" data-id="{{ p.id }}">
+            Adicionar<span class="texto-longo"> ao carrinho</span>
         </button>
 
     </div>

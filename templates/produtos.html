@@ -33,19 +33,23 @@
         <!-- FILTRO POR CATEGORIA -->
         <nav class="filtros-categorias" aria-label="Filtrar por categoria">
             <a href="{{ url_for('produtos') }}" class="chip-categoria {{ 'ativo' if not categoria and not busca else '' }}">Todos</a>
-            {% for c in categorias %}
+            {% for c, imagem in categorias %}
             <a href="{{ url_for('produtos', categoria=c) }}" class="chip-categoria {{ 'ativo' if c == categoria else '' }}">{{ c }}</a>
             {% endfor %}
         </nav>
 
         {% if produtos %}
-        <div class="grade-produtos">
+        <div class="grade-produtos" data-por-vez="{{ por_vez }}">
 
             {% for p in produtos %}
             {{ card_produto(p, mostrar_descricao=True) }}
             {% endfor %}
 
         </div>
+
+        <button type="button" class="botao-secundario botao-ver-mais" id="botaoVerMais" hidden>
+            Ver mais produtos
+        </button>
         {% else %}
         <div class="sem-resultados">
             <p>Não encontramos produtos para essa busca.</p>

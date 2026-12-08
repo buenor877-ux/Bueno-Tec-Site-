@@ -1,0 +1,587 @@
+[
+  {
+    "id": "extensao-eletrica-10a-bivolt",
+    "nome": "Extensão Elétrica 10A Bivolt",
+    "marca": "Prismatec",
+    "categoria": "Eletrônicos",
+    "descricao": "Extensão elétrica de 10 metros, cor preta e 10A bivolt, ideal para ligar seus aparelhos com segurança e praticidade no dia a dia.",
+    "preco": 35.0,
+    "imagem": "extensao.jpg"
+  },
+  {
+    "id": "processador-manual-de-alimentos-900ml",
+    "nome": "Processador Manual de Alimentos 900ml",
+    "marca": "Shock Imports",
+    "categoria": "Casa",
+    "descricao": "O Processador Manual de Alimentos 900ml da Shock Imports é um utensílio indispensável para agilizar o preparo de receitas.",
+    "preco": 35.0,
+    "imagem": "processador.jpg"
+  },
+  {
+    "id": "secador-de-cabelo-bee-electrics-hd-3201",
+    "nome": "Secador de Cabelo Bee Electrics HD-3201",
+    "marca": "Bee Electrics",
+    "categoria": "Beleza",
+    "descricao": "Secador de cabelo compacto para uso doméstico, com potência de 1600W e voltagem de 127V.",
+    "preco": 85.0,
+    "imagem": "secador.jpg"
+  },
+  {
+    "id": "jogo-de-talheres-25-pecas-idee-home",
+    "nome": "Jogo de Talheres 25 Peças IDee Home",
+    "marca": "IDee Home",
+    "categoria": "Casa",
+    "descricao": "Jogo de talheres com 25 peças, combinando aço inoxidável e cabos plásticos ergonômicos.",
+    "preco": 45.0,
+    "imagem": "talheres.jpg"
+  },
+  {
+    "id": "mouse-sem-fio-2-4ghz-ergonomico",
+    "nome": "Mouse Sem Fio 2.4GHz Ergonômico",
+    "marca": "",
+    "categoria": "Informática",
+    "descricao": "Mouse sem fio com conexão 2.4GHz de até 10 metros, sensor óptico de 1200 DPI e design ergonômico. Instalação plug & play, compatível com Windows, macOS e Linux.",
+    "preco": 35.0,
+    "imagem": "mouse_sem_fio.jpg"
+  },
+  {
+    "id": "carregador-de-parede-turbo-com-cabo-usb-c",
+    "nome": "Carregador de Parede Turbo com Cabo USB-C",
+    "marca": "",
+    "categoria": "Eletrônicos",
+    "descricao": "Carregador de parede com carregamento rápido e cabo USB-C incluso. Compacto e prático para casa, trabalho ou viagem.",
+    "preco": 35.0,
+    "imagem": "carregador_turbo.jpg"
+  },
+  {
+    "id": "ring-light-de-mesa-com-tripe-e-suporte-para-celular",
+    "nome": "Ring Light de Mesa com Tripé e Suporte para Celular",
+    "marca": "",
+    "categoria": "Eletrônicos",
+    "descricao": "Anel de luz LED para mesa com tripé, suporte para celular e conexão USB. Ideal para selfies, vídeos, maquiagem e lives.",
+    "preco": 35.0,
+    "imagem": "ring_light.jpg"
+  },
+  {
+    "id": "kit-5-potes-hermeticos-para-alimentos",
+    "nome": "Kit 5 Potes Herméticos para Alimentos",
+    "marca": "",
+    "categoria": "Casa",
+    "descricao": "Kit com 5 potes herméticos (350ml, 650ml, 1000ml, 1800ml e 2300ml) com tampa de vedação. Para guardar mantimentos, usar na geladeira, no micro-ondas ou levar marmita.",
+    "preco": 49.9,
+    "imagem": "potes_hermeticos.jpg"
+  },
+  {
+    "id": "suporte-para-notebook-dobravel-de-aluminio",
+    "nome": "Suporte para Notebook Dobrável de Alumínio",
+    "marca": "",
+    "categoria": "Informática",
+    "descricao": "Suporte dobrável e portátil para notebook e tablet, em alumínio, com ajuste de altura e ângulo. Melhora a postura e a ventilação do aparelho.",
+    "preco": 35.0,
+    "imagem": "suporte_notebook.jpg"
+  },
+  {
+    "id": "hub-usb-3-0-com-4-portas",
+    "nome": "Hub USB 3.0 com 4 Portas",
+    "marca": "",
+    "categoria": "Informática",
+    "descricao": "Hub USB 3.0 com 4 portas e transmissão de até 5 Gbps. Compacto e portátil, amplia as entradas USB do notebook ou computador.",
+    "preco": 29.9,
+    "imagem": "hub_usb.jpg"
+  },
+  {
+    "id": "jarra-de-vidro-com-tampa-de-bambu-1-litro",
+    "nome": "Jarra de Vidro com Tampa de Bambu 1 Litro",
+    "marca": "",
+    "categoria": "Casa",
+    "descricao": "Jarra de vidro resistente de 1 litro com tampa de bambu e vedação. Ideal para suco, água, chá e bebidas geladas na geladeira ou na mesa.",
+    "preco": 47.9,
+    "imagem": "jarra_vidro.jpg"
+  },
+  {
+    "id": "porta-temperos-giratorio-com-9-potes-de-vidro",
+    "nome": "Porta Temperos Giratório com 9 Potes de Vidro",
+    "marca": "",
+    "categoria": "Casa",
+    "descricao": "Porta temperos giratório com 9 potes de vidro e tampas dosadoras. Base que gira 360° para pegar o tempero com facilidade e deixar a bancada da cozinha organizada.",
+    "preco": 49.9,
+    "imagem": "porta_temperos.jpg"
+  },
+  {
+    "id": "garrafa-termica-inox-304-com-alca-1-litro",
+    "nome": "Garrafa Térmica Inox 304 com Alça 1 Litro",
+    "marca": "",
+    "categoria": "Casa",
+    "descricao": "Garrafa térmica esportiva de aço inox 304 com capacidade de 1 litro e alça para carregar. Mantém a bebida gelada ou quente por horas, ótima para o trabalho, a academia e o dia a dia.",
+    "preco": 79.9,
+    "imagem": "garrafa_termica.jpg"
+  },
+  {
+    "id": "jogo-de-chaves-catraca-46-pecas-com-maleta",
+    "nome": "Jogo de Chaves Catraca 46 Peças com Maleta",
+    "marca": "",
+    "categoria": "Ferramentas",
+    "descricao": "Kit com 46 peças: catraca, soquetes, extensões e chaves de vários tamanhos, tudo organizado em maleta resistente. Ótimo para reparos em casa, na oficina e no carro.",
+    "preco": 49.9,
+    "imagem": "jogo_catraca.jpg"
+  },
+  {
+    "id": "caixa-de-som-bluetooth-portatil-com-luz-rgb-10w",
+    "nome": "Caixa de Som Bluetooth Portátil com Luz RGB 10W",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Caixa de som Bluetooth portátil com luz RGB, alça para carregar e entradas USB e AUX. Som potente de 10W para ouvir música em casa ou levar para qualquer lugar.",
+    "preco": 39.9,
+    "imagem": "som_speaker_rgb.jpg"
+  },
+  {
+    "id": "caixa-de-som-bluetooth-portatil-speaker-mp3",
+    "nome": "Caixa de Som Bluetooth Portátil Speaker MP3",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Caixa de som Bluetooth portátil com formato cilíndrico, entrada para cartão de memória e rádio FM. Compacta, de som potente e fácil de levar.",
+    "preco": 49.9,
+    "imagem": "som_speaker_mp3.jpg"
+  },
+  {
+    "id": "mini-caixinha-de-som-bluetooth-de-metal-3w",
+    "nome": "Mini Caixinha de Som Bluetooth de Metal 3W",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Mini caixa de som Bluetooth em metal com 3W de potência. Pequena e prática, cabe no bolso e conecta fácil ao celular. Disponível em várias cores.",
+    "preco": 35.0,
+    "imagem": "som_mini_metal.jpg"
+  },
+  {
+    "id": "fone-de-ouvido-headphone-bluetooth-p47-sem-fio",
+    "nome": "Fone de Ouvido Headphone Bluetooth P47 Sem Fio",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Headphone Bluetooth 5.0 dobrável, com som estéreo, almofadas macias e microfone embutido. Confortável para ouvir música e atender chamadas.",
+    "preco": 35.0,
+    "imagem": "fone_p47.jpg"
+  },
+  {
+    "id": "fone-de-ouvido-bluetooth-sem-fio-e6s-com-case-carregador",
+    "nome": "Fone de Ouvido Bluetooth Sem Fio E6s com Case Carregador",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Fone de ouvido Bluetooth 5.0 sem fio com case carregador e visor digital de bateria. Pequeno e prático para música, chamadas e o dia a dia.",
+    "preco": 35.0,
+    "imagem": "fone_e6s.jpg"
+  },
+  {
+    "id": "cabo-hdmi-4k-full-hd-flat-blindado",
+    "nome": "Cabo HDMI 4K Full HD Flat Blindado",
+    "marca": "",
+    "categoria": "Áudio e Vídeo",
+    "descricao": "Cabo HDMI 4K de alta velocidade, tipo flat, blindado e reforçado, com conectores banhados a ouro. Liga TV, videogame, projetor e computador com imagem Full HD e 4K.",
+    "preco": 29.9,
+    "imagem": "cabo_hdmi.jpg"
+  },
+  {
+    "id": "kit-13-pinceis-de-maquiagem-com-bolsa",
+    "nome": "Kit 13 Pincéis de Maquiagem com Bolsa",
+    "marca": "",
+    "categoria": "Beleza",
+    "descricao": "Kit com 13 pincéis de maquiagem de cerdas macias para base, pó, contorno e olhos. Acompanha bolsa de tecido para guardar e levar na bolsa.",
+    "preco": 29.9,
+    "imagem": "pinceis_13.jpg"
+  },
+  {
+    "id": "maquina-de-barbear-e-aparador-de-pelos-3-em-1",
+    "nome": "Máquina de Barbear e Aparador de Pelos 3 em 1",
+    "marca": "Kemei",
+    "categoria": "Beleza",
+    "descricao": "Kit 3 em 1 recarregável com barbeador, aparador de cabelo e barba e aparador de pelos do nariz. Prático para o cuidado pessoal no dia a dia e para viagens.",
+    "preco": 75.0,
+    "imagem": "barbeador_kemei.jpg"
+  },
+  {
+    "id": "espelho-de-mesa-com-16-leds-para-maquiagem",
+    "nome": "Espelho de Mesa com 16 LEDs para Maquiagem",
+    "marca": "",
+    "categoria": "Beleza",
+    "descricao": "Espelho de mesa com 16 LEDs de luz e acionamento touch. Gira para o melhor ângulo e deixa a maquiagem bem iluminada em qualquer ambiente.",
+    "preco": 49.9,
+    "imagem": "espelho_led.jpg"
+  },
+  {
+    "id": "organizador-de-maquiagem-giratorio-360-acrilico",
+    "nome": "Organizador de Maquiagem Giratório 360° Acrílico",
+    "marca": "",
+    "categoria": "Beleza",
+    "descricao": "Organizador giratório 360° em acrílico transparente, com várias divisórias para maquiagens, perfumes e cremes. Tudo à vista e ao alcance da mão na penteadeira ou no banheiro.",
+    "preco": 69.9,
+    "imagem": "organizador_giratorio.jpg"
+  },
+  {
+    "id": "porta-pincel-organizador-acrilico-3-divisorias",
+    "nome": "Porta Pincel Organizador Acrílico 3 Divisórias",
+    "marca": "",
+    "categoria": "Beleza",
+    "descricao": "Organizador de mesa em acrílico com 3 divisórias e efeito diamante. Guarda pincéis, batons e lápis de forma organizada na penteadeira, no banheiro ou no escritório.",
+    "preco": 29.9,
+    "imagem": "porta_pincel.jpg"
+  },
+  {
+    "id": "kit-manicure-pedicure-12-pecas-com-estojo",
+    "nome": "Kit Manicure Pedicure 12 Peças com Estojo",
+    "marca": "",
+    "categoria": "Beleza",
+    "descricao": "Kit com cortador de unhas, alicate, tesoura, pinça e espátulas em aço inoxidável, organizado em estojo portátil. Ideal para cuidar das unhas em casa e em viagens.",
+    "preco": 29.9,
+    "imagem": "kit_manicure.jpg"
+  },
+  {
+    "id": "suporte-universal-de-celular-para-carro-com-ventosa",
+    "nome": "Suporte Universal de Celular para Carro com Ventosa",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Suporte veicular com base de ventosa para painel, ajustável para diversos tamanhos de celular. Ideal para GPS e aplicativos de motorista.",
+    "preco": 29.9,
+    "imagem": "suporte_carro.jpg"
+  },
+  {
+    "id": "mini-aspirador-de-po-portatil-sem-fio-3-em-1",
+    "nome": "Mini Aspirador de Pó Portátil Sem Fio 3 em 1",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Aspirador portátil recarregável via USB com 3 bicos, sucção de 6000Pa e filtro lavável. Ótimo para limpar o carro, o teclado e cantos difíceis da casa.",
+    "preco": 47.9,
+    "imagem": "aspirador_portatil.jpg"
+  },
+  {
+    "id": "mini-compressor-de-ar-portatil-digital-recarregavel",
+    "nome": "Mini Compressor de Ar Portátil Digital Recarregável",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Compressor de ar portátil recarregável via USB com visor digital e vários bicos. Calibra pneus de carro, moto, bicicleta e enche bolas. Leve e fácil de guardar no carro.",
+    "preco": 100.0,
+    "imagem": "compressor_portatil.jpg"
+  },
+  {
+    "id": "organizador-de-banco-de-carro-com-bolsos",
+    "nome": "Organizador de Banco de Carro com Bolsos",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Organizador para encosto do banco do carro com vários bolsos e divisória transparente para tablet ou celular. Mantém brinquedos, garrafas e objetos sempre à mão.",
+    "preco": 35.0,
+    "imagem": "organizador_banco.jpg"
+  },
+  {
+    "id": "aromatizador-de-carro-helicoptero-solar-rotativo",
+    "nome": "Aromatizador de Carro Helicóptero Solar Rotativo",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Aromatizador decorativo para o painel do carro em formato de helicóptero, com hélice movida a energia solar. Acompanha essência para perfumar o ambiente.",
+    "preco": 47.9,
+    "imagem": "aromatizador_solar.jpg"
+  },
+  {
+    "id": "kit-de-panos-de-microfibra-30x30-cm-multiuso",
+    "nome": "Kit de Panos de Microfibra 30x30 cm Multiuso",
+    "marca": "",
+    "categoria": "Automotivo",
+    "descricao": "Panos de microfibra de alta absorção, macios e que não soltam fiapos. Servem para lavar e secar o carro, limpar vidros, móveis e a casa toda.",
+    "preco": 29.9,
+    "imagem": "panos_microfibra.jpg"
+  },
+  {
+    "id": "kit-5-faixas-elasticas-de-exercicio-mini-band",
+    "nome": "Kit 5 Faixas Elásticas de Exercício Mini Band",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Kit com 5 faixas elásticas de diferentes níveis de resistência para treinar em casa ou na academia. Ótimo para pernas, glúteos, braços e fisioterapia.",
+    "preco": 29.9,
+    "imagem": "elasticos_mini_band.jpg"
+  },
+  {
+    "id": "corda-de-pular-profissional-com-rolamento-3-m",
+    "nome": "Corda de Pular Profissional com Rolamento 3 m",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Corda de pular de aço com rolamento para giro rápido e cabos de alumínio. Comprimento ajustável de até 3 metros. Ideal para cardio, crossfit e boxe.",
+    "preco": 35.0,
+    "imagem": "corda_pular.jpg"
+  },
+  {
+    "id": "colchonete-eva-100x50-cm-para-yoga-pilates-e-abdominal",
+    "nome": "Colchonete EVA 100x50 cm para Yoga, Pilates e Abdominal",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Colchonete de EVA 100 x 50 cm com 1 cm de espessura. Leve, macio e fácil de guardar, ideal para yoga, pilates, abdominais e alongamento em casa ou na academia.",
+    "preco": 47.9,
+    "imagem": "colchonete_eva.jpg"
+  },
+  {
+    "id": "roda-abdominal-com-apoio-para-treino-em-casa",
+    "nome": "Roda Abdominal com Apoio para Treino em Casa",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Roda abdominal com pneu antiderrapante e duas empunhaduras de espuma confortáveis. Fortalece abdômen, braços e ombros, ocupa pouco espaço e é ideal para treinar em casa.",
+    "preco": 47.9,
+    "imagem": "roda_abdominal.jpg"
+  },
+  {
+    "id": "coqueteleira-shaker-600-ml-para-academia",
+    "nome": "Coqueteleira Shaker 600 ml para Academia",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Coqueteleira de 600 ml com tampa de rosca e bico flip, ideal para shakes, whey protein, vitaminas e suplementos. Leve, resistente e fácil de lavar.",
+    "preco": 29.9,
+    "imagem": "coqueteleira.jpg"
+  },
+  {
+    "id": "bomba-de-ar-manual-para-bolas-com-bico",
+    "nome": "Bomba de Ar Manual para Bolas com Bico",
+    "marca": "",
+    "categoria": "Esportes",
+    "descricao": "Bomba de ar manual compacta com bico agulha, ideal para encher bolas de futebol, vôlei, basquete e outros infláveis. Fácil de usar e de guardar.",
+    "preco": 29.9,
+    "imagem": "bomba_ar.jpg"
+  },
+  {
+    "id": "cubo-magico-profissional-3x3x3-speed",
+    "nome": "Cubo Mágico Profissional 3x3x3 Speed",
+    "marca": "",
+    "categoria": "Brinquedos",
+    "descricao": "Cubo mágico 3x3x3 sem adesivos, com cores vivas e giro rápido e suave. Ótimo para treinar raciocínio, concentração e coordenação, para crianças e adultos.",
+    "preco": 29.9,
+    "imagem": "cubo_magico.jpg"
+  },
+  {
+    "id": "kit-12-tubos-poptube-sensorial-anti-estresse",
+    "nome": "Kit 12 Tubos Poptube Sensorial Anti Estresse",
+    "marca": "",
+    "categoria": "Brinquedos",
+    "descricao": "Kit com 12 tubos coloridos que esticam, dobram e voltam ao formato. Brinquedo sensorial que ajuda a relaxar, acalma a ansiedade e estimula a criatividade de crianças e adultos.",
+    "preco": 35.0,
+    "imagem": "poptube.jpg"
+  },
+  {
+    "id": "blocos-de-montar-coloridos-140-pecas-com-caixa",
+    "nome": "Blocos de Montar Coloridos 140 Peças com Caixa",
+    "marca": "",
+    "categoria": "Brinquedos",
+    "descricao": "Kit com 140 blocos de encaixe coloridos e peças com rodinhas para montar carrinhos e construções. Estimula criatividade, coordenação motora e raciocínio. Acompanha caixa organizadora.",
+    "preco": 47.9,
+    "imagem": "blocos_montar.jpg"
+  },
+  {
+    "id": "jogo-3-em-1-xadrez-dama-e-gamao-de-madeira-dobravel",
+    "nome": "Jogo 3 em 1 Xadrez, Dama e Gamão de Madeira Dobrável",
+    "marca": "",
+    "categoria": "Brinquedos",
+    "descricao": "Tabuleiro dobrável de madeira com 3 jogos em 1: xadrez, dama e gamão. Acompanha todas as peças, fecho metálico e funciona como maleta para guardar e levar para qualquer lugar.",
+    "preco": 75.0,
+    "imagem": "xadrez_3em1.jpg"
+  },
+  {
+    "id": "banqueta-dobravel-portatil-ate-100-kg",
+    "nome": "Banqueta Dobrável Portátil até 100 kg",
+    "marca": "",
+    "categoria": "Móveis",
+    "descricao": "Banqueta de plástico resistente que dobra e fica com apenas 2 cm de espessura. Suporta até 100 kg, pesa só 900 g e tem alça para carregar. Ótima para cozinha, banheiro, camping e pesca.",
+    "preco": 35.0,
+    "imagem": "banqueta_dobravel.jpg"
+  },
+  {
+    "id": "sapateira-organizadora-4-andares",
+    "nome": "Sapateira Organizadora 4 Andares",
+    "marca": "",
+    "categoria": "Móveis",
+    "descricao": "Sapateira de metal com 4 andares para organizar calçados e liberar espaço. Estrutura reforçada, montagem simples sem ferramentas, ideal para quarto, corredor ou entrada de casa.",
+    "preco": 35.0,
+    "imagem": "sapateira_4.jpg"
+  },
+  {
+    "id": "mesa-dobravel-para-notebook-e-cama",
+    "nome": "Mesa Dobrável para Notebook e Cama",
+    "marca": "",
+    "categoria": "Móveis",
+    "descricao": "Mesa portátil dobrável com pernas retráteis e porta-copo. Perfeita para usar notebook, tablet, ler ou tomar café da manhã na cama ou no sofá. Fácil de guardar.",
+    "preco": 75.0,
+    "imagem": "mesa_notebook.jpg"
+  },
+  {
+    "id": "relogio-digital-esportivo-a-prova-d-agua-50m",
+    "nome": "Relógio Digital Esportivo à Prova d'Água 50M",
+    "marca": "",
+    "categoria": "Acessórios",
+    "descricao": "Relógio digital esportivo com cronógrafo, alarme, calendário e luz de fundo LED. Resistente à água até 50 metros, pulseira de silicone macia e ajustável. Ótimo para o dia a dia e para treinar.",
+    "preco": 47.9,
+    "imagem": "relogio_digital.jpg"
+  },
+  {
+    "id": "carteira-masculina-ultrafina-porta-cartao",
+    "nome": "Carteira Masculina Ultrafina Porta Cartão",
+    "marca": "",
+    "categoria": "Acessórios",
+    "descricao": "Carteira slim de couro sintético com vários compartimentos para cartões e documentos. Fina, resistente e cabe no bolso da frente da calça. Ótima para o dia a dia.",
+    "preco": 35.0,
+    "imagem": "carteira_slim.jpg"
+  },
+  {
+    "id": "chaveiro-retratil-de-aco-com-mosquetao-60-cm",
+    "nome": "Chaveiro Retrátil de Aço com Mosquetão 60 cm",
+    "marca": "",
+    "categoria": "Acessórios",
+    "descricao": "Chaveiro retrátil com cabo de aço de 60 cm e mosquetão reforçado. Prende chaves, crachá ou acessórios no cinto e puxa quando precisa. Resistente e prático para o dia a dia, trilha e trabalho.",
+    "preco": 29.9,
+    "imagem": "chaveiro_retratil.jpg"
+  },
+  {
+    "id": "brinco-argola-de-aco-inoxidavel-dourado",
+    "nome": "Brinco Argola de Aço Inoxidável Dourado",
+    "marca": "",
+    "categoria": "Acessórios",
+    "descricao": "Argolas de aço inoxidável 316L banhadas a ouro, antialérgicas e que não escurecem. Disponíveis em vários tamanhos, de 3 a 7 cm. Leves e elegantes para usar todos os dias.",
+    "preco": 29.9,
+    "imagem": "brinco_argola.jpg"
+  },
+  {
+    "id": "trena-metrica-5-metros-emborrachada-com-trava",
+    "nome": "Trena Métrica 5 Metros Emborrachada com Trava",
+    "marca": "",
+    "categoria": "Ferramentas",
+    "descricao": "Trena de aço de 5 metros com capa emborrachada resistente a impactos, trava de fita e clipe para o cinto. Ideal para obras, marcenaria, reformas e uso doméstico.",
+    "preco": 29.9,
+    "imagem": "trena_5m.jpg"
+  },
+  {
+    "id": "kit-chaves-de-precisao-31-em-1",
+    "nome": "Kit Chaves de Precisão 31 em 1",
+    "marca": "",
+    "categoria": "Ferramentas",
+    "descricao": "Kit com 31 pontas de precisão (fenda, Phillips, Torx e outras) em um cabo giratório compacto. Ideal para consertar celular, notebook, óculos, controle e pequenos eletrônicos.",
+    "preco": 29.9,
+    "imagem": "kit_precisao_31.jpg"
+  },
+  {
+    "id": "alicate-universal-8-polegadas-com-cabo-isolado",
+    "nome": "Alicate Universal 8 Polegadas com Cabo Isolado",
+    "marca": "",
+    "categoria": "Ferramentas",
+    "descricao": "Alicate universal de 8 polegadas em aço forjado, com cabos emborrachados antiderrapantes. Corta, dobra e segura fios e peças. Indispensável na caixa de ferramentas de casa ou oficina.",
+    "preco": 29.9,
+    "imagem": "alicate_universal.jpg"
+  },
+  {
+    "id": "kit-3-camisetas-masculinas-100-algodao",
+    "nome": "Kit 3 Camisetas Masculinas 100% Algodão",
+    "marca": "",
+    "categoria": "Roupas",
+    "descricao": "Kit com 3 camisetas masculinas de algodão, gola redonda e modelagem confortável, com estampa minimalista. Tecido macio e respirável para o dia a dia. Tamanhos P, M, G e GG.",
+    "preco": 100.0,
+    "imagem": "kit_camisetas.jpg"
+  },
+  {
+    "id": "calca-legging-suplex-fitness-feminina",
+    "nome": "Calça Legging Suplex Fitness Feminina",
+    "marca": "",
+    "categoria": "Roupas",
+    "descricao": "Legging de suplex com cintura alta, tecido grosso que não marca nem fica transparente. Confortável para academia, caminhada e dia a dia. Vários tamanhos (P ao GG) e cores.",
+    "preco": 35.0,
+    "imagem": "legging_suplex.jpg"
+  },
+  {
+    "id": "chinelo-slide-nuvem-unissex",
+    "nome": "Chinelo Slide Nuvem Unissex",
+    "marca": "",
+    "categoria": "Calçados",
+    "descricao": "Chinelo slide de EVA super macio e leve, com sola antiderrapante e palmilha anatômica. Confortável para casa, praia, piscina e dia a dia. Tamanhos do 34 ao 45.",
+    "preco": 47.9,
+    "imagem": "chinelo_slide.jpg"
+  },
+  {
+    "id": "mochila-executiva-impermeavel-para-notebook-15-6",
+    "nome": "Mochila Executiva Impermeável para Notebook 15,6\"",
+    "marca": "",
+    "categoria": "Bolsas",
+    "descricao": "Mochila reforçada e impermeável com compartimento acolchoado para notebook de até 15,6\", bolso lateral para garrafa, alça de mão e zíperes resistentes. Ótima para trabalho, faculdade e viagem.",
+    "preco": 49.9,
+    "imagem": "mochila_executiva.jpg"
+  },
+  {
+    "id": "conjunto-bebe-menina-3-pecas-em-algodao",
+    "nome": "Conjunto Bebê Menina 3 Peças em Algodão",
+    "marca": "",
+    "categoria": "Infantil",
+    "descricao": "Kit com 3 peças para bebê: body manga longa, body manga curta e calça, em algodão macio e confortável. Ótimo para o enxoval. Tamanhos RN, P, M, G e GG.",
+    "preco": 75.0,
+    "imagem": "conjunto_bebe.jpg"
+  },
+  {
+    "id": "bermuda-moletom-masculina",
+    "nome": "Bermuda Moletom Masculina",
+    "marca": "",
+    "categoria": "Roupas",
+    "descricao": "Bermuda de moletom macio com cordão e bolsos laterais, ideal para academia, caminhada e uso casual. Modelagem confortável. Tamanhos P ao GG.",
+    "preco": 47.9,
+    "imagem": "bermuda_moletom.jpg"
+  },
+  {
+    "id": "kit-6-pares-de-meia-cano-medio-unissex",
+    "nome": "Kit 6 Pares de Meia Cano Médio Unissex",
+    "marca": "",
+    "categoria": "Roupas",
+    "descricao": "Kit com 6 pares de meia de algodão, cano médio, nas cores branca, preta e cinza. Macias, com boa elasticidade e confortáveis para o dia a dia e para treinar. Servem para homens e mulheres.",
+    "preco": 29.9,
+    "imagem": "kit_meias.jpg"
+  },
+  {
+    "id": "vestido-midi-canelado-tomara-que-caia-com-fenda",
+    "nome": "Vestido Midi Canelado Tomara Que Caia com Fenda",
+    "marca": "",
+    "categoria": "Roupas",
+    "descricao": "Vestido midi em malha canelada com modelagem ajustada, tomara que caia e fenda lateral. Elegante e confortável, ótimo para passeios e festas. Tamanhos P ao GG.",
+    "preco": 35.0,
+    "imagem": "vestido_canelado.jpg"
+  },
+  {
+    "id": "tenis-casual-branco-masculino",
+    "nome": "Tênis Casual Branco Masculino",
+    "marca": "",
+    "categoria": "Calçados",
+    "descricao": "Tênis casual branco com solado macio e leve, cabedal em material sintético e cadarço. Combina com qualquer look e é confortável para usar o dia inteiro. Numeração 37 ao 46.",
+    "preco": 90.0,
+    "imagem": "tenis_branco.jpg"
+  },
+  {
+    "id": "sandalia-rasteirinha-feminina-preta",
+    "nome": "Sandália Rasteirinha Feminina Preta",
+    "marca": "",
+    "categoria": "Calçados",
+    "descricao": "Sandália rasteira feminina preta com fivela dourada e detalhes vazados. Leve, macia e confortável para o dia a dia. Numeração 34 ao 40.",
+    "preco": 47.9,
+    "imagem": "sandalia_preta.jpg"
+  },
+  {
+    "id": "tenis-de-corrida-esportivo-solado-macio",
+    "nome": "Tênis de Corrida Esportivo Solado Macio",
+    "marca": "",
+    "categoria": "Calçados",
+    "descricao": "Tênis esportivo para corrida e caminhada, com cabedal em malha respirável e solado alto com amortecimento macio. Leve, confortável e com ótima aderência. Numeração 35 ao 46.",
+    "preco": 120.0,
+    "imagem": "tenis_corrida.jpg"
+  },
+  {
+    "id": "bolsa-feminina-transversal-multifuncional",
+    "nome": "Bolsa Feminina Transversal Multifuncional",
+    "marca": "",
+    "categoria": "Bolsas",
+    "descricao": "Bolsa transversal feminina em tecido leve e resistente, com vários bolsos e compartimentos para organizar celular, carteira e documentos. Alça ajustável e pompom removível.",
+    "preco": 59.9,
+    "imagem": "bolsa_transversal.jpg"
+  },
+  {
+    "id": "bolsa-de-viagem-sport-impermeavel-30l",
+    "nome": "Bolsa de Viagem Sport Impermeável 30L",
+    "marca": "",
+    "categoria": "Bolsas",
+    "descricao": "Bolsa de viagem esportiva em tecido impermeável, capacidade de 30 litros, com compartimento inferior para tênis ou roupa molhada, alça de mão e alça transversal removível. Ótima para academia e fim de semana.",
+    "preco": 80.0,
+    "imagem": "bolsa_viagem.jpg"
+  }
+]

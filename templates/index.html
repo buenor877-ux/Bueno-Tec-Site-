@@ -16,26 +16,6 @@
 
     </section>
     <!-- CATEGORIAS -->
-    {# Para adicionar uma categoria: coloque uma linha nova nesta lista (nome e arquivo da imagem). #}
-    {% set lista_categorias = [
-        ('Roupas', 'roupas.jpg'),
-        ('Calçados', 'calcados.jpg'),
-        ('Acessórios', 'acessorios.jpg'),
-        ('Bolsas', 'bolsas.jpg'),
-        ('Eletrônicos', 'eletronicos.jpg'),
-        ('Casa', 'casa.jpg'),
-        ('Ferramentas', 'ferramentas.jpg'),
-        ('Brinquedos', 'jogos.jpg'),
-        ('Beleza', 'beleza.jpg'),
-        ('Informática', 'informatica.jpg'),
-        ('Áudio e Vídeo', 'audio.jpg'),
-        ('Livros', 'livros.jpg'),
-        ('Móveis', 'moveis.jpg'),
-        ('Esportes', 'esportes.jpg'),
-        ('Automotivo', 'carros.jpg'),
-        ('Infantil', 'infantil.jpg')
-    ] %}
-
     <section class="categorias" id="categorias">
 
         <div class="cabecalho-categorias">
@@ -46,7 +26,7 @@
 
         <div class="grade-categorias">
 
-            {% for nome, imagem in lista_categorias %}
+            {% for nome, imagem in categorias %}
             <a href="{{ url_for('produtos', categoria=nome) }}" class="card-categoria">
                 <div class="imagem-container">
                     <img src="{{ url_for('static', filename='imagens/' ~ imagem) }}" alt="{{ nome }}" loading="lazy">
@@ -211,7 +191,7 @@
                 no WhatsApp e respondemos o mais rápido possível.
             </p>
 
-            <a href="https://wa.me/5545998076217?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bueno%20TEC."
+            <a href="https://wa.me/{{ loja.whatsapp }}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bueno%20TEC."
                 class="botao-whatsapp" target="_blank" rel="noopener">
                 Chamar no WhatsApp
             </a>

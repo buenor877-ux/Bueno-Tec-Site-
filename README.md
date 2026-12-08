@@ -34,7 +34,7 @@ O projeto começou como prática e teste de conhecimentos. Ao longo do desenvolv
 |---|---|
 | Início do projeto | 19/08/2026 |
 | Conclusão da versão 1.0 | 01/11/2026 |
-| Catálogo atual | 65 produtos em 15 categorias |
+| Catálogo atual | 65 produtos em 15 categorias (arquivo `produtos.json`) |
 | Hospedagem | Ainda não publicado |
 
 ---
@@ -50,7 +50,7 @@ O projeto começou como prática e teste de conhecimentos. Ao longo do desenvolv
 | Produção | Gunicorn | Servidor preparado para a futura hospedagem |
 | Versionamento | Git e GitHub | Histórico e backup do código |
 
-As dependências estão em `requirements.txt` (Flask e Gunicorn).
+As dependências estão em `requirements.txt` (Flask e Gunicorn). Para testar, `requirements-dev.txt` acrescenta o pytest.
 
 ---
 
@@ -62,7 +62,11 @@ As dependências estão em `requirements.txt` (Flask e Gunicorn).
 - **Carrinho de compras:** adicionar, aumentar e diminuir quantidades, total calculado automaticamente. O carrinho fica salvo no navegador e não esvazia ao trocar de página.
 - **Finalização pelo WhatsApp:** o pedido segue com os itens, as quantidades e o total.
 - **Páginas institucionais:** Sobre, Contato e página de erro 404 personalizada.
-- **Responsivo:** funciona em computador, tablet e celular.
+- **Responsivo:** funciona em computador, tablet e celular, com cabeçalho fixo e produtos em duas colunas no celular.
+- **Página de cada produto**, com link próprio para enviar ao cliente.
+- **Produtos carregados aos poucos** (24 por vez, botão "Ver mais").
+- **Trocas, devoluções e privacidade** em uma página própria.
+- **Cabeçalhos de segurança** em todas as respostas.
 - **SEO básico:** títulos e descrições por página, textos alternativos nas imagens e idioma `pt-BR`.
 - **Preços no formato brasileiro** (R$ 35,00) por um filtro próprio do Flask.
 
@@ -72,14 +76,20 @@ As dependências estão em `requirements.txt` (Flask e Gunicorn).
 
 ```
 Bueno-Tec-Site/
-├── app.py                 # Aplicação Flask: produtos, categorias e rotas
-├── produtos_exemplo.py    # Produtos de teste (desligados por padrão)
-├── requirements.txt       # Dependências
+├── app.py                 # Rotas e cabeçalhos de segurança
+├── catalogo.py            # Categorias, leitura dos produtos e busca
+├── loja.py                # Telefone, e-mail e dados legais da loja
+├── produtos.json          # Os produtos
+├── requirements.txt       # Dependências do site
+├── requirements-dev.txt   # Dependências para testar
+├── tests/                 # Testes automáticos (pytest)
 ├── templates/
 │   ├── base.html          # Estrutura comum (cabeçalho, carrinho, rodapé)
-│   ├── _componentes.html  # Peças reutilizáveis
+│   ├── _componentes.html  # Card de produto
 │   ├── index.html         # Página inicial
 │   ├── produtos.html      # Lista de produtos
+│   ├── produto.html       # Página de um produto
+│   ├── politicas.html     # Trocas, devoluções e privacidade
 │   ├── sobre.html
 │   ├── contato.html
 │   └── 404.html
@@ -112,30 +122,42 @@ python app.py
 
 Abra no navegador o endereço exibido no terminal (normalmente `http://127.0.0.1:5000`).
 
+Para rodar os testes:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest
+```
+
 **Importante:** o site só funciona enquanto o terminal com `python app.py` estiver aberto. Após alterar o código, pare o servidor (`Ctrl+C`), inicie de novo e atualize a página com `Ctrl+F5`.
 
 ---
 
 ## 6. Como adicionar produtos
 
-Os produtos ficam na lista `PRODUTOS`, em `app.py`. Para cadastrar um novo:
+Os produtos ficam em `produtos.json`. Para cadastrar um novo:
 
 1. Salve a foto em `static/imagens/`.
-2. Copie um bloco `{ ... }` existente e cole no fim da lista.
+2. Copie um bloco `{ ... }`, cole no fim da lista e coloque uma vírgula depois do bloco anterior.
 3. Troque os dados:
 
-```python
+```json
 {
-    "nome": 'Nome do produto',
-    "marca": '',
-    "categoria": 'Casa',            # use uma das categorias da lista CATEGORIAS
-    "descricao": 'Descrição curta e clara.',
-    "preco": 35.00,                 # ponto decimal, sem "R$"
-    "imagem": 'nome_do_arquivo.jpg',
-},
+  "id": "nome-do-produto",
+  "nome": "Nome do produto",
+  "marca": "",
+  "categoria": "Casa",
+  "descricao": "Descrição curta e clara.",
+  "preco": 35.0,
+  "imagem": "nome_do_arquivo.jpg"
+}
 ```
 
-4. Reinicie o servidor e confira a página do produto.
+- `id`: único, sem acentos nem espaços. É o endereço da página do produto; não mude depois de divulgado.
+- `categoria`: uma das que estão em `catalogo.py`.
+- `preco`: com ponto, sem "R$".
+
+4. Reinicie o servidor. Se algo estiver errado no arquivo, o erro diz qual produto corrigir.
 
 ---
 
@@ -156,9 +178,9 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 ### Decisões de projeto
 
 - **Paleta de cores preservada** em todas as etapas, mantendo a identidade da loja.
-- **Produtos em uma lista Python** (sem banco de dados), simples de editar nesta fase.
+- **Produtos em um arquivo JSON** (sem banco de dados), separado do código.
+- **O carrinho guarda só o código e a quantidade;** nome e preço vêm sempre do servidor.
 - **Fotos padronizadas** em 600×600 px, fundo branco, sem marca d'água de outros vendedores.
-- **Produtos de exemplo desligados** por padrão (`MOSTRAR_EXEMPLOS = False`); só os produtos reais aparecem.
 - **Modo debug desligado** por padrão, para não expor o código quando o site estiver na internet.
 
 ---
@@ -175,6 +197,8 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 | 6 | Produtos novos não apareciam no site | O servidor antigo continuava ativo com o código anterior | Parar o servidor, reiniciar e usar `Ctrl+F5` (ou janela anônima) |
 | 7 | Fotos de fornecedores com marcas d'água, faixas e mãos | Imagens copiadas direto dos anúncios | Escolha de fotos limpas, recorte e remoção das áreas com marca |
 | 8 | Modo debug exposto | Servidor iniciava sempre em debug | Debug só liga por variável de ambiente (`FLASK_DEBUG=1`) |
+| 9 | Produto com aspas no nome não saía do carrinho | O nome era colado direto no HTML | Carrinho montado com `textContent` e identificado por `id` |
+| 10 | Carrinho antigo enviava preço desatualizado | O preço ficava salvo no navegador | O navegador guarda só `id` e quantidade |
 
 > **Revisão:** os itens 1 a 5 e 8 foram montados a partir do diário de desenvolvimento e do código atual. Confirme se descrevem o que aconteceu e ajuste a causa ou a data, se necessário.
 
@@ -183,7 +207,8 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 ## 9. Próximos passos
 
 **Curto prazo**
-- Completar categorias com poucos itens (Infantil, Bolsas, Móveis) e preencher **Livros**.
+- Completar categorias com poucos itens (Infantil, Bolsas, Móveis) e preencher **Livros** (a categoria aparece quando tiver produto).
+- Preencher os dados legais em `loja.py`.
 - Atualizar o texto da página **Sobre** com a história real da loja.
 - Botão que leve direto ao **grupo do WhatsApp** da loja.
 
@@ -196,7 +221,7 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 - Ampliar muito o catálogo.
 - Melhorar o carrinho e o fluxo de pedidos.
 - Evoluir a interface para um visual mais sofisticado e profissional.
-- Migrar os produtos para um **banco de dados** e criar uma área administrativa para cadastrar itens sem editar código.
+- Migrar os produtos de `produtos.json` para um **banco de dados** e criar uma área administrativa para cadastrar itens sem editar código.
 
 ---
 
