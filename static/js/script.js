@@ -1,5 +1,5 @@
 // ======================================================
-// BUENO TEC: carrinho, "ver mais" e formulário de contato
+// BUENO TEC: carrinho e formulário de contato
 // ======================================================
 
 (function () {
@@ -9,8 +9,7 @@
     const CHAVE = 'carrinhoBuenoTec.v2';
     const MAXIMO_POR_ITEM = 99;
 
-    // Nome e preço atuais de cada produto, enviados pelo servidor
-    const dados = JSON.parse(document.querySelector('#dadosLoja').textContent);
+    const config = JSON.parse(document.querySelector('#dadosLoja').textContent);
 
     const contador = document.querySelector('.contador-carrinho');
     const total = document.querySelector('#carrinhoTotal');
@@ -23,9 +22,56 @@
 
 
     // ------------------------------------------------------
+    // PREÇOS
+    // O navegador guarda só o código e a quantidade. Nome e
+    // preço vêm do servidor e são baixados uma vez por visita,
+    // só quando o carrinho precisa deles (assim as páginas
+    // ficam leves). Então o preço nunca fica desatualizado.
+    // ------------------------------------------------------
+
+    let produtos = null;     // código -> [nome, preço]
+    let baixando = null;
+
+    function baixarPrecos() {
+
+        if (produtos) {
+            return Promise.resolve();
+        }
+
+        if (!baixando) {
+
+            baixando = fetch(config.precos)
+                .then(function (resposta) {
+
+                    if (!resposta.ok) {
+                        throw new Error('Falha ao baixar os preços');
+                    }
+
+                    return resposta.json();
+
+                })
+                .then(function (dados) {
+                    produtos = dados;
+                    carrinho = carrinho.filter(function (item) {
+                        return Object.hasOwn(produtos, item.id);
+                    });
+                    salvar();
+                    desenhar();
+                })
+                .catch(function (erro) {
+                    baixando = null;
+                    throw erro;
+                });
+
+        }
+
+        return baixando;
+
+    }
+
+
+    // ------------------------------------------------------
     // ARMAZENAMENTO
-    // O navegador guarda só o código e a quantidade. O preço
-    // vem sempre do servidor, então nunca fica desatualizado.
     // ------------------------------------------------------
 
     function carregar() {
@@ -38,7 +84,7 @@
 
                 return salvo.filter(function (item) {
                     return item
-                        && Object.hasOwn(dados.produtos, item.id)
+                        && typeof item.id === 'string'
                         && Number.isInteger(item.quantidade)
                         && item.quantidade > 0
                         && item.quantidade <= MAXIMO_POR_ITEM;
@@ -72,7 +118,7 @@
     // ------------------------------------------------------
 
     function centavos(item) {
-        return Math.round(dados.produtos[item.id].preco * 100) * item.quantidade;
+        return Math.round(produtos[item.id][1] * 100) * item.quantidade;
     }
 
     function totalEmCentavos() {
@@ -129,26 +175,37 @@
 
         lista.replaceChildren();
 
+        contador.textContent = carrinho.reduce(function (soma, item) {
+            return soma + item.quantidade;
+        }, 0);
+
+        // carrinho com itens, mas os preços ainda estão chegando
+        if (carrinho.length > 0 && !produtos) {
+            lista.append(criar('p', '', 'Atualizando seu carrinho…'));
+            total.textContent = '…';
+            return;
+        }
+
         if (carrinho.length === 0) {
             lista.append(criar('p', '', 'Seu carrinho está vazio.'));
         }
 
         carrinho.forEach(function (item) {
 
-            const produto = dados.produtos[item.id];
+            const [nome, preco] = produtos[item.id];
             const linha = criar('div', 'item-carrinho');
             const controles = criar('div', 'controles-quantidade');
 
             controles.append(
-                criarBotao('', '-', 'diminuir', item.id, 'Diminuir ' + produto.nome),
+                criarBotao('', '-', 'diminuir', item.id, 'Diminuir ' + nome),
                 criar('span', '', String(item.quantidade)),
-                criarBotao('', '+', 'aumentar', item.id, 'Aumentar ' + produto.nome)
+                criarBotao('', '+', 'aumentar', item.id, 'Aumentar ' + nome)
             );
 
             linha.append(
-                criar('p', 'nome-produto-carrinho', produto.nome),
+                criar('p', 'nome-produto-carrinho', nome),
                 controles,
-                criar('p', 'preco-unitario-carrinho', 'Preço: ' + reais(Math.round(produto.preco * 100))),
+                criar('p', 'preco-unitario-carrinho', 'Preço: ' + reais(Math.round(preco * 100))),
                 criar('p', 'subtotal-carrinho', 'Subtotal: ' + reais(centavos(item))),
                 criarBotao('remover-produto', 'Remover', 'remover', item.id)
             );
@@ -156,10 +213,6 @@
             lista.append(linha);
 
         });
-
-        contador.textContent = carrinho.reduce(function (soma, item) {
-            return soma + item.quantidade;
-        }, 0);
 
         total.textContent = reais(totalEmCentavos());
 
@@ -219,6 +272,10 @@
 
     }
 
+    function avisarFalhaDeConexao() {
+        avisar('Não foi possível atualizar o carrinho. Confira sua internet e tente de novo.');
+    }
+
 
     // ------------------------------------------------------
     // CLIQUES
@@ -229,20 +286,27 @@
         botaoCarrinho.setAttribute('aria-expanded', String(abrir));
     }
 
-    document.querySelectorAll('.botao-adicionar').forEach(function (botao) {
+    // um só "ouvinte" para todos os botões "Adicionar" da página
+    document.addEventListener('click', function (evento) {
 
-        botao.addEventListener('click', function () {
+        const botao = evento.target.closest('.botao-adicionar');
+
+        if (!botao) {
+            return;
+        }
+
+        baixarPrecos().then(function () {
 
             const id = botao.dataset.id;
 
-            if (!Object.hasOwn(dados.produtos, id)) {
+            if (!Object.hasOwn(produtos, id)) {
                 return;
             }
 
             mudarQuantidade(id, 1);
-            avisar('Adicionado ao carrinho: ' + dados.produtos[id].nome);
+            avisar('Adicionado ao carrinho: ' + produtos[id][0]);
 
-        });
+        }).catch(avisarFalhaDeConexao);
 
     });
 
@@ -288,7 +352,7 @@
 
     function abrirWhatsApp(texto) {
         window.open(
-            'https://wa.me/' + dados.whatsapp + '?text=' + encodeURIComponent(texto),
+            'https://wa.me/' + config.whatsapp + '?text=' + encodeURIComponent(texto),
             '_blank',
             'noopener'
         );
@@ -301,17 +365,27 @@
             return;
         }
 
-        const itens = carrinho.map(function (item) {
-            return '• ' + item.quantidade + 'x ' + dados.produtos[item.id].nome +
-                ' - ' + reais(centavos(item));
-        });
+        // sempre confere os preços antes de montar o pedido
+        baixarPrecos().then(function () {
 
-        abrirWhatsApp(
-            'Olá! Gostaria de fazer este pedido na Bueno TEC:\n\n' +
-            itens.join('\n') +
-            '\n\nTotal: ' + reais(totalEmCentavos()) +
-            '\n\nPode me confirmar a disponibilidade e as formas de pagamento e entrega?'
-        );
+            if (carrinho.length === 0) {
+                avisar('Os produtos do carrinho não estão mais à venda.');
+                return;
+            }
+
+            const itens = carrinho.map(function (item) {
+                return '• ' + item.quantidade + 'x ' + produtos[item.id][0] +
+                    ' - ' + reais(centavos(item));
+            });
+
+            abrirWhatsApp(
+                'Olá! Gostaria de fazer este pedido na Bueno TEC:\n\n' +
+                itens.join('\n') +
+                '\n\nTotal: ' + reais(totalEmCentavos()) +
+                '\n\nPode me confirmar a disponibilidade e as formas de pagamento e entrega?'
+            );
+
+        }).catch(avisarFalhaDeConexao);
 
     });
 
@@ -338,41 +412,6 @@
     }
 
 
-    // ------------------------------------------------------
-    // "VER MAIS": mostra os produtos aos poucos
-    // ------------------------------------------------------
-
-    const grade = document.querySelector('[data-por-vez]');
-    const botaoMais = document.querySelector('#botaoVerMais');
-
-    if (grade && botaoMais) {
-
-        const porVez = Number(grade.dataset.porVez);
-        const cards = Array.from(grade.children);
-
-        // ao voltar da página de um produto, mantém o que já estava aberto
-        let mostrados = (history.state && history.state.mostrados) || porVez;
-
-        const atualizar = function () {
-
-            cards.forEach(function (card, posicao) {
-                card.hidden = posicao >= mostrados;
-            });
-
-            botaoMais.hidden = mostrados >= cards.length;
-
-        };
-
-        botaoMais.addEventListener('click', function () {
-            mostrados += porVez;
-            history.replaceState({ mostrados: mostrados }, '');
-            atualizar();
-        });
-
-        atualizar();
-
-    }
-
     // no celular, deixa a categoria escolhida visível na fileira
     const chipAtivo = document.querySelector('.chip-categoria.ativo');
 
@@ -388,13 +427,19 @@
 
     // outra aba mudou o carrinho, ou a pessoa usou o botão "voltar"
     function recarregar() {
+
         carrinho = carregar();
         desenhar();
+
+        if (carrinho.length > 0 && !produtos) {
+            baixarPrecos().catch(avisarFalhaDeConexao);
+        }
+
     }
 
     window.addEventListener('storage', recarregar);
     window.addEventListener('pageshow', recarregar);
 
-    desenhar();
+    recarregar();
 
 }());

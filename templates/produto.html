@@ -4,7 +4,7 @@
 
 {% block descricao %}{{ p.descricao }}{% endblock %}
 
-{% block imagem_compartilhar %}{{ url_for('static', filename='imagens/' ~ p.imagem, _external=True) }}{% endblock %}
+{% block imagem_compartilhar %}{{ url_for('static', filename=p.imagem, _external=True) }}{% endblock %}
 
 {% block conteudo %}
 
@@ -19,7 +19,8 @@
         <div class="produto-detalhe">
 
             <div class="produto-foto">
-                <img src="{{ url_for('static', filename='imagens/' ~ p.imagem) }}" alt="{{ p.nome }}">
+                <img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}"
+                    width="{{ p.largura or 640 }}" height="{{ p.altura or 640 }}">
             </div>
 
             <div class="produto-dados">
@@ -33,6 +34,14 @@
                 <strong class="preco-produto">{{ p.preco | brl }}</strong>
 
                 <p class="produto-descricao">{{ p.descricao }}</p>
+
+                {% if p.especificacoes %}
+                <table class="especificacoes">
+                    {% for rotulo, valor in p.especificacoes %}
+                    <tr><th scope="row">{{ rotulo }}</th><td>{{ valor }}</td></tr>
+                    {% endfor %}
+                </table>
+                {% endif %}
 
                 <button type="button" class="botao-adicionar" data-id="{{ p.id }}">
                     Adicionar ao carrinho

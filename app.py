@@ -5,9 +5,9 @@ Produtos: produtos.json   |   Categorias e busca: catalogo.py   |   Dados da loj
 import os
 import random
 
-from flask import Flask, abort, render_template, request
+from flask import Flask, abort, jsonify, render_template, request, url_for
 
-from catalogo import carregar_produtos, categorias_com_produtos, filtrar
+from catalogo import carregar_produtos, categorias_com_produtos, filtrar, numeros_de_pagina
 from loja import LOJA
 
 app = Flask(__name__)
@@ -15,8 +15,12 @@ app = Flask(__name__)
 PRODUTOS = carregar_produtos()
 PRODUTOS_POR_ID = {p["id"]: p for p in PRODUTOS}
 
-# Quantos produtos aparecem antes do botão "Ver mais"
-PRODUTOS_POR_VEZ = 24
+# Nome e preço de cada produto, para o carrinho. O navegador baixa este arquivo
+# só quando precisa (carrinho com itens ou clique em "Adicionar").
+PRECOS = {p["id"]: [p["nome"], p["preco"]] for p in PRODUTOS}
+
+# Quantos produtos aparecem em cada página da lista
+PRODUTOS_POR_PAGINA = 24
 
 # Cabeçalhos de proteção enviados em todas as respostas.
 # A "Content-Security-Policy" só deixa o navegador carregar arquivos do próprio
@@ -49,11 +53,7 @@ def proteger(resposta):
 # Informações disponíveis em todos os templates
 @app.context_processor
 def dados_comuns():
-    # O carrinho busca nome e preço aqui, sempre atualizados
-    dados_carrinho = {
-        "whatsapp": LOJA["whatsapp"],
-        "produtos": {p["id"]: {"nome": p["nome"], "preco": p["preco"]} for p in PRODUTOS},
-    }
+    dados_carrinho = {"whatsapp": LOJA["whatsapp"], "precos": url_for("precos")}
     return {"loja": LOJA, "dados_carrinho": dados_carrinho}
 
 
@@ -65,10 +65,19 @@ def formatar_real(valor):
     return f"R$ {texto}"
 
 
-# PÁGINA INICIAL (mostra 4 produtos sorteados; mudam a cada visita)
+# PREÇOS ATUAIS (o carrinho confere nome e preço aqui antes de montar o pedido)
+@app.route("/precos.json")
+def precos():
+    resposta = jsonify(PRECOS)
+    resposta.headers["Cache-Control"] = "public, max-age=300"
+    return resposta
+
+
+# PÁGINA INICIAL (mostra 4 produtos mais vendidos, sorteados a cada visita)
 @app.route("/")
 def inicio():
-    destaque = random.sample(PRODUTOS, min(4, len(PRODUTOS)))
+    candidatos = [p for p in PRODUTOS if p.get("mais_vendido")] or PRODUTOS
+    destaque = random.sample(candidatos, min(4, len(candidatos)))
     return render_template(
         "index.html",
         produtos=destaque,
@@ -83,13 +92,22 @@ def produtos():
     categoria = request.args.get("categoria", "").strip()
     busca = request.args.get("busca", "").strip()
 
+    encontrados = filtrar(PRODUTOS, categoria, busca)
+
+    total_paginas = max(1, -(-len(encontrados) // PRODUTOS_POR_PAGINA))
+    pagina = min(max(request.args.get("pagina", 1, type=int), 1), total_paginas)
+    inicio_da_pagina = (pagina - 1) * PRODUTOS_POR_PAGINA
+
     return render_template(
         "produtos.html",
-        produtos=filtrar(PRODUTOS, categoria, busca),
+        produtos=encontrados[inicio_da_pagina:inicio_da_pagina + PRODUTOS_POR_PAGINA],
+        total=len(encontrados),
         categoria=categoria,
         busca=busca,
         categorias=categorias_com_produtos(PRODUTOS),
-        por_vez=PRODUTOS_POR_VEZ,
+        pagina=pagina,
+        numeros=numeros_de_pagina(pagina, total_paginas),
+        total_paginas=total_paginas,
     )
 
 

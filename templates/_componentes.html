@@ -7,7 +7,10 @@
 <article class="card-produto">
 
     <a href="{{ url_for('produto', id_produto=p.id) }}" class="imagem-produto">
-        <img src="{{ url_for('static', filename='imagens/' ~ p.imagem) }}" alt="{{ p.nome }}" loading="lazy">
+        <img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}"
+            width="{{ p.largura or 640 }}" height="{{ p.altura or 640 }}" loading="lazy" decoding="async">
+        {% if p.mais_vendido %}<span class="selo selo-destaque">Mais vendido</span>
+        {% elif p.novo %}<span class="selo">Novo</span>{% endif %}
     </a>
 
     <div class="informacoes-produto">
