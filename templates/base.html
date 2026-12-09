@@ -30,6 +30,8 @@
 
 <body>
 
+    <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
     <!-- =========================
          CABEÇALHO (igual em todas as páginas)
     ========================= -->
@@ -154,7 +156,7 @@
     <!-- =========================
          CONTEÚDO DE CADA PÁGINA
     ========================= -->
-    <main>
+    <main id="conteudo" tabindex="-1">
         {% block conteudo %}{% endblock %}
     </main>
 

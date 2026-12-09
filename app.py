@@ -22,6 +22,13 @@ PRECOS = {p["id"]: [p["nome"], p["preco"]] for p in PRODUTOS}
 # Quantos produtos aparecem em cada página da lista
 PRODUTOS_POR_PAGINA = 24
 
+# Formas de ordenar a lista: nome na URL -> (chave, inverso). Vazio = ordem do catálogo.
+ORDENACOES = {
+    "menor": (lambda p: p["preco"], False),
+    "maior": (lambda p: p["preco"], True),
+    "nome": (lambda p: p["nome"].lower(), False),
+}
+
 # Cabeçalhos de proteção enviados em todas as respostas.
 # A "Content-Security-Policy" só deixa o navegador carregar arquivos do próprio
 # site e as fontes do Google.
@@ -96,6 +103,13 @@ def produtos():
 
     encontrados = filtrar(PRODUTOS, categoria, busca)
 
+    ordem = request.args.get("ordem", "")
+    if ordem not in ORDENACOES:
+        ordem = ""
+    elif ORDENACOES[ordem]:
+        chave, inverso = ORDENACOES[ordem]
+        encontrados = sorted(encontrados, key=chave, reverse=inverso)
+
     total_paginas = max(1, -(-len(encontrados) // PRODUTOS_POR_PAGINA))
     pagina = min(max(request.args.get("pagina", 1, type=int), 1), total_paginas)
     inicio_da_pagina = (pagina - 1) * PRODUTOS_POR_PAGINA
@@ -106,6 +120,7 @@ def produtos():
         total=len(encontrados),
         categoria=categoria,
         busca=busca,
+        ordem=ordem,
         categorias=categorias_com_produtos(PRODUTOS),
         pagina=pagina,
         numeros=numeros_de_pagina(pagina, total_paginas),

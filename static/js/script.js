@@ -476,6 +476,17 @@
     }
 
 
+    // trocar a ordem da lista envia o formulário na hora
+    // (o site não permite JavaScript escrito dentro do HTML)
+    const campoOrdem = document.querySelector('#ordem');
+
+    if (campoOrdem) {
+        campoOrdem.addEventListener('change', function () {
+            campoOrdem.form.submit();
+        });
+    }
+
+
     // no celular, deixa a categoria escolhida visível na fileira
     const chipAtivo = document.querySelector('.chip-categoria.ativo');
 

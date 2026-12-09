@@ -38,6 +38,21 @@
             {% endfor %}
         </nav>
 
+        {% if total > 1 %}
+        <form class="ordenar" method="get" action="{{ url_for('produtos') }}">
+            {% if categoria %}<input type="hidden" name="categoria" value="{{ categoria }}">{% endif %}
+            {% if busca %}<input type="hidden" name="busca" value="{{ busca }}">{% endif %}
+            <label for="ordem">Ordenar por</label>
+            <select id="ordem" name="ordem">
+                <option value="" {{ 'selected' if not ordem }}>Mais relevantes</option>
+                <option value="menor" {{ 'selected' if ordem == 'menor' }}>Menor preço</option>
+                <option value="maior" {{ 'selected' if ordem == 'maior' }}>Maior preço</option>
+                <option value="nome" {{ 'selected' if ordem == 'nome' }}>Nome (A a Z)</option>
+            </select>
+            <noscript><button type="submit">Aplicar</button></noscript>
+        </form>
+        {% endif %}
+
         {% if produtos %}
         <div class="grade-produtos">
 
@@ -50,18 +65,18 @@
         {% if total_paginas > 1 %}
         <nav class="paginacao" aria-label="Páginas de produtos">
             {% if pagina > 1 %}
-            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=pagina - 1) }}" rel="prev">← Anterior</a>
+            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, ordem=ordem or None, pagina=pagina - 1) }}" rel="prev">← Anterior</a>
             {% endif %}
 
             {% for n in numeros %}
             {% if n is none %}<span class="reticencias">…</span>
             {% elif n == pagina %}<span class="atual" aria-current="page">{{ n }}</span>
-            {% else %}<a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=n) }}">{{ n }}</a>
+            {% else %}<a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, ordem=ordem or None, pagina=n) }}">{{ n }}</a>
             {% endif %}
             {% endfor %}
 
             {% if pagina < total_paginas %}
-            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=pagina + 1) }}" rel="next">Próxima →</a>
+            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, ordem=ordem or None, pagina=pagina + 1) }}" rel="next">Próxima →</a>
             {% endif %}
         </nav>
         {% endif %}

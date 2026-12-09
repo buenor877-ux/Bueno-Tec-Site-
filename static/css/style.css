@@ -2052,3 +2052,54 @@ section[id] {
 .form-pedido fieldset[hidden] {
     display: none;
 }
+
+
+/* ORDENAR */
+.ordenar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: 20px;
+    color: var(--texto-mutado);
+    font-size: 14px;
+}
+
+.ordenar select {
+    padding: 8px 10px;
+    border: 1px solid #303640;
+    border-radius: 6px;
+    background-color: var(--bg-cards);
+    color: var(--texto-claro);
+    font: inherit;
+}
+
+/* ACESSIBILIDADE */
+.pular-conteudo {
+    position: absolute;
+    left: 10px;
+    top: -60px;
+    z-index: 1000;
+    padding: 10px 16px;
+    border-radius: 6px;
+    background-color: var(--azul-logo);
+    color: #04222b;
+    font-weight: 700;
+}
+
+.pular-conteudo:focus {
+    top: 10px;
+}
+
+main:focus {
+    outline: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--azul-logo);
+    outline-offset: 2px;
+}
