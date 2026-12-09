@@ -1995,3 +1995,60 @@ section[id] {
         transition: none !important;
     }
 }
+
+
+/* PEDIDO (dentro do carrinho) */
+.carrinho-menu {
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.form-pedido label {
+    display: block;
+    margin: 10px 0 4px;
+    font-size: 14px;
+    color: var(--texto-mutado);
+}
+
+.form-pedido input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #303640;
+    border-radius: 6px;
+    background-color: var(--bg-principal);
+    color: var(--texto-claro);
+    font: inherit;
+}
+
+.form-pedido fieldset {
+    margin-top: 12px;
+    border: none;
+}
+
+.form-pedido legend {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.form-pedido .opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 6px 0;
+    color: var(--texto-claro);
+    font-size: 15px;
+}
+
+.aviso-entrega {
+    margin: 12px 0;
+    padding: 10px;
+    border-radius: 6px;
+    background-color: rgba(0, 180, 216, 0.1);
+    color: var(--texto-claro);
+    font-size: 14px;
+}
+
+.form-pedido[hidden],
+.form-pedido fieldset[hidden] {
+    display: none;
+}

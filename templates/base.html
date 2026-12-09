@@ -76,6 +76,35 @@
                     Finalizar Compra
                 </button>
 
+                <form class="form-pedido" id="formPedido" hidden>
+
+                    <label for="pedidoNome">Seu nome</label>
+                    <input type="text" id="pedidoNome" maxlength="60" autocomplete="name" required>
+
+                    <fieldset>
+                        <legend>Onde você mora?</legend>
+                        <label class="opcao"><input type="radio" name="entrega" value="pessoal" checked>
+                            De Céu Azul até Medianeira</label>
+                        <label class="opcao"><input type="radio" name="entrega" value="correios">
+                            Outra cidade</label>
+                    </fieldset>
+
+                    <label for="pedidoCidade">Sua cidade</label>
+                    <input type="text" id="pedidoCidade" maxlength="60" autocomplete="address-level2" required>
+
+                    <fieldset id="pagamentoLocal">
+                        <legend>Como prefere pagar?</legend>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Dinheiro" checked> Dinheiro</label>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Cartão de débito"> Cartão de débito</label>
+                        <label class="opcao"><input type="radio" name="pagamento" value="Cartão de crédito"> Cartão de crédito</label>
+                    </fieldset>
+
+                    <p class="aviso-entrega" id="avisoEntrega"></p>
+
+                    <button type="submit" class="botao-finalizar">Enviar pedido pelo WhatsApp</button>
+
+                </form>
+
             </div>
 
         </div>

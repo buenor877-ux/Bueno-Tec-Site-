@@ -121,3 +121,12 @@ def test_dados_legais_aparecem_quando_preenchidos(cliente, monkeypatch):
 def test_formato_de_preco():
     assert formatar_real(35) == "R$ 35,00"
     assert formatar_real(1234.5) == "R$ 1.234,50"
+
+
+def test_carrinho_tem_formulario_de_pedido_com_as_regras(cliente):
+    html = cliente.get("/").text
+
+    assert 'id="formPedido"' in html
+    for texto in ("Céu Azul até Medianeira", "Outra cidade", "Cartão de débito", "Cartão de crédito", "Dinheiro"):
+        assert texto in html
+    assert "Boleto" not in html
