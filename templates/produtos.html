@@ -22,7 +22,7 @@
 
             <p>
                 {% if busca or categoria %}
-                {{ produtos | length }} produto(s) encontrado(s).
+                {{ total }} produto(s) encontrado(s).
                 {% else %}
                 Variedade, praticidade e preço justo em um só lugar.
                 {% endif %}
@@ -39,7 +39,7 @@
         </nav>
 
         {% if produtos %}
-        <div class="grade-produtos" data-por-vez="{{ por_vez }}">
+        <div class="grade-produtos">
 
             {% for p in produtos %}
             {{ card_produto(p, mostrar_descricao=True) }}
@@ -47,9 +47,24 @@
 
         </div>
 
-        <button type="button" class="botao-secundario botao-ver-mais" id="botaoVerMais" hidden>
-            Ver mais produtos
-        </button>
+        {% if total_paginas > 1 %}
+        <nav class="paginacao" aria-label="Páginas de produtos">
+            {% if pagina > 1 %}
+            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=pagina - 1) }}" rel="prev">← Anterior</a>
+            {% endif %}
+
+            {% for n in numeros %}
+            {% if n is none %}<span class="reticencias">…</span>
+            {% elif n == pagina %}<span class="atual" aria-current="page">{{ n }}</span>
+            {% else %}<a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=n) }}">{{ n }}</a>
+            {% endif %}
+            {% endfor %}
+
+            {% if pagina < total_paginas %}
+            <a href="{{ url_for('produtos', categoria=categoria or None, busca=busca or None, pagina=pagina + 1) }}" rel="next">Próxima →</a>
+            {% endif %}
+        </nav>
+        {% endif %}
         {% else %}
         <div class="sem-resultados">
             <p>Não encontramos produtos para essa busca.</p>

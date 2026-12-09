@@ -34,7 +34,7 @@ O projeto começou como prática e teste de conhecimentos. Ao longo do desenvolv
 |---|---|
 | Início do projeto | 19/08/2026 |
 | Conclusão da versão 1.0 | 01/11/2026 |
-| Catálogo atual | 65 produtos em 15 categorias (arquivo `produtos.json`) |
+| Catálogo atual | 505 produtos em 12 categorias (arquivo `produtos.json`), vindos do catálogo online da loja em 09/12/2026 |
 | Hospedagem | Ainda não publicado |
 
 ---
@@ -56,7 +56,7 @@ As dependências estão em `requirements.txt` (Flask e Gunicorn). Para testar, `
 
 ## 3. Funcionalidades
 
-- **Catálogo** com 15 categorias preenchidas (a categoria Livros está reservada, ainda sem produtos).
+- **Catálogo** com 505 produtos em 12 categorias, com selos "Novo" e "Mais vendido" e ficha técnica em cada produto.
 - **Filtro por categoria** e **busca** que ignora maiúsculas e acentos (por exemplo, "eletronicos" encontra "Eletrônicos").
 - **Página inicial** com produtos em destaque sorteados a cada visita.
 - **Carrinho de compras:** adicionar, aumentar e diminuir quantidades, total calculado automaticamente. O carrinho fica salvo no navegador e não esvazia ao trocar de página.
@@ -64,7 +64,9 @@ As dependências estão em `requirements.txt` (Flask e Gunicorn). Para testar, `
 - **Páginas institucionais:** Sobre, Contato e página de erro 404 personalizada.
 - **Responsivo:** funciona em computador, tablet e celular, com cabeçalho fixo e produtos em duas colunas no celular.
 - **Página de cada produto**, com link próprio para enviar ao cliente.
-- **Produtos carregados aos poucos** (24 por vez, botão "Ver mais").
+- **Lista paginada** (24 produtos por página), que deixa as páginas leves.
+- **Fotos em WebP** (cerca de 34 KB cada).
+- **Busca por palavras soltas**, em qualquer ordem e no plural ("fones bluetooth").
 - **Trocas, devoluções e privacidade** em uma página própria.
 - **Cabeçalhos de segurança** em todas as respostas.
 - **SEO básico:** títulos e descrições por página, textos alternativos nas imagens e idioma `pt-BR`.
@@ -79,7 +81,8 @@ Bueno-Tec-Site/
 ├── app.py                 # Rotas e cabeçalhos de segurança
 ├── catalogo.py            # Categorias, leitura dos produtos e busca
 ├── loja.py                # Telefone, e-mail e dados legais da loja
-├── produtos.json          # Os produtos
+├── produtos.json          # Os produtos (um por linha)
+├── importar_catalogo.py   # Traz produtos e fotos do catálogo antigo
 ├── requirements.txt       # Dependências do site
 ├── requirements-dev.txt   # Dependências para testar
 ├── tests/                 # Testes automáticos (pytest)
@@ -96,7 +99,8 @@ Bueno-Tec-Site/
 └── static/
     ├── css/style.css      # Estilos
     ├── js/script.js       # Carrinho e interações
-    └── imagens/           # Logo, categorias e fotos dos produtos
+    ├── produtos/          # Fotos dos produtos (WebP)
+    └── imagens/           # Logo e imagens do site
 ```
 
 ---
@@ -137,25 +141,20 @@ python -m pytest
 
 Os produtos ficam em `produtos.json`. Para cadastrar um novo:
 
-1. Salve a foto em `static/imagens/`.
+1. Salve a foto em `static/produtos/` (de preferência WebP, até 640 px de lado).
 2. Copie um bloco `{ ... }`, cole no fim da lista e coloque uma vírgula depois do bloco anterior.
 3. Troque os dados:
 
 ```json
-{
-  "id": "nome-do-produto",
-  "nome": "Nome do produto",
-  "marca": "",
-  "categoria": "Casa",
-  "descricao": "Descrição curta e clara.",
-  "preco": 35.0,
-  "imagem": "nome_do_arquivo.jpg"
-}
+{"id": "nome-do-produto", "nome": "Nome do produto", "categoria": "Utilidades domésticas", "descricao": "Descrição curta e clara.", "preco": 35.0, "imagem": "produtos/nome-do-produto.webp"}
 ```
 
 - `id`: único, sem acentos nem espaços. É o endereço da página do produto; não mude depois de divulgado.
 - `categoria`: uma das que estão em `catalogo.py`.
 - `preco`: com ponto, sem "R$".
+- Opcionais: `marca`, `novo` e `mais_vendido` (`true`), `largura` e `altura` da foto, `especificacoes` (lista de pares `["Cor", "Preto"]`).
+
+Para trazer de uma vez os produtos do catálogo antigo (e converter as fotos), use `python importar_catalogo.py "<pasta do catálogo>"`.
 
 4. Reinicie o servidor. Se algo estiver errado no arquivo, o erro diz qual produto corrigir.
 
@@ -179,7 +178,7 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 
 - **Paleta de cores preservada** em todas as etapas, mantendo a identidade da loja.
 - **Produtos em um arquivo JSON** (sem banco de dados), separado do código.
-- **O carrinho guarda só o código e a quantidade;** nome e preço vêm sempre do servidor.
+- **O carrinho guarda só o código e a quantidade;** nome e preço vêm sempre do servidor (`/precos.json`), baixados só quando o carrinho precisa.
 - **Fotos padronizadas** em 600×600 px, fundo branco, sem marca d'água de outros vendedores.
 - **Modo debug desligado** por padrão, para não expor o código quando o site estiver na internet.
 
@@ -207,7 +206,7 @@ O projeto evoluiu em fases, sempre de forma gradual e sem copiar templates pront
 ## 9. Próximos passos
 
 **Curto prazo**
-- Completar categorias com poucos itens (Infantil, Bolsas, Móveis) e preencher **Livros** (a categoria aparece quando tiver produto).
+- Apagar de `static/imagens/` as fotos dos 65 produtos antigos e das categorias, que o site não usa mais.
 - Preencher os dados legais em `loja.py`.
 - Atualizar o texto da página **Sobre** com a história real da loja.
 - Botão que leve direto ao **grupo do WhatsApp** da loja.

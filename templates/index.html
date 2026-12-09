@@ -29,7 +29,7 @@
             {% for nome, imagem in categorias %}
             <a href="{{ url_for('produtos', categoria=nome) }}" class="card-categoria">
                 <div class="imagem-container">
-                    <img src="{{ url_for('static', filename='imagens/' ~ imagem) }}" alt="{{ nome }}" loading="lazy">
+                    <img src="{{ url_for('static', filename=imagem) }}" alt="{{ nome }}" loading="lazy">
                 </div>
 
                 <span class="legenda-categoria">

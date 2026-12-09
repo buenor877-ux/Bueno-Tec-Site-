@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from app import PRODUTOS, app, formatar_real
+from app import PRODUTOS, PRODUTOS_POR_PAGINA, app, formatar_real
 from loja import LOJA
 
 
@@ -12,7 +12,7 @@ def cliente():
     return app.test_client()
 
 
-def dados_do_carrinho(html):
+def dados_da_pagina(html):
     trecho = re.search(r'id="dadosLoja">(.*?)</script>', html, re.S).group(1)
     return json.loads(trecho)
 
@@ -34,18 +34,68 @@ def test_endereco_errado_da_404(cliente, endereco):
     assert cliente.get(endereco).status_code == 404
 
 
-def test_carrinho_recebe_nome_e_preco_atuais(cliente):
-    dados = dados_do_carrinho(cliente.get("/").text)
+def test_precos_atuais_para_o_carrinho(cliente):
+    resposta = cliente.get("/precos.json")
 
-    assert dados["whatsapp"] == LOJA["whatsapp"]
-    assert dados["produtos"] == {
-        p["id"]: {"nome": p["nome"], "preco": p["preco"]} for p in PRODUTOS
-    }
+    assert resposta.status_code == 200
+    assert resposta.get_json() == {p["id"]: [p["nome"], p["preco"]] for p in PRODUTOS}
+    assert "max-age" in resposta.headers["Cache-Control"]
+
+
+def test_pagina_aponta_para_os_precos_e_nao_leva_a_lista_inteira(cliente):
+    html = cliente.get("/").text
+    dados = dados_da_pagina(html)
+
+    assert dados == {"whatsapp": LOJA["whatsapp"], "precos": "/precos.json"}
+    assert len(html) < 60_000  # a página não carrega os 505 preços
+
+
+def test_lista_mostra_so_uma_pagina_por_vez(cliente):
+    html = cliente.get("/produtos").text
+
+    assert html.count('class="card-produto"') == PRODUTOS_POR_PAGINA
+    assert 'aria-label="Páginas de produtos"' in html
+
+
+def test_paginacao_segue_para_a_proxima_pagina(cliente):
+    primeira = cliente.get("/produtos").text
+    segunda = cliente.get("/produtos?pagina=2").text
+
+    assert PRODUTOS[0]["nome"] in primeira
+    assert PRODUTOS[0]["nome"] not in segunda
+    assert PRODUTOS[PRODUTOS_POR_PAGINA]["nome"] in segunda
+
+
+@pytest.mark.parametrize("pagina", ["0", "-3", "abc", "9999"])
+def test_pagina_invalida_nao_quebra(cliente, pagina):
+    assert cliente.get("/produtos", query_string={"pagina": pagina}).status_code == 200
+
+
+def test_filtro_continua_na_paginacao(cliente):
+    html = cliente.get("/produtos", query_string={"categoria": "Eletrônicos"}).text
+
+    assert "pagina=2" in html
+    assert "categoria=Eletr%C3%B4nicos" in html
+
+
+def test_busca_por_palavras_soltas(cliente):
+    html = cliente.get("/produtos", query_string={"busca": "fone bluetooth"}).text
+
+    assert "Resultados para" in html
+    assert "produto(s) encontrado(s)" in html
 
 
 def test_busca_nao_executa_codigo_digitado(cliente):
     html = cliente.get("/produtos", query_string={"busca": '"><script>x()</script>'}).text
     assert "<script>x()" not in html
+
+
+def test_pagina_do_produto_mostra_ficha_tecnica(cliente):
+    com_ficha = next(p for p in PRODUTOS if p.get("especificacoes"))
+    html = cliente.get(f"/produto/{com_ficha['id']}").text
+
+    assert 'class="especificacoes"' in html
+    assert com_ficha["especificacoes"][0][0] in html
 
 
 def test_cabecalhos_de_seguranca(cliente):
