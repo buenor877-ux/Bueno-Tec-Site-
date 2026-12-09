@@ -83,6 +83,8 @@ Bueno-Tec-Site/
 ├── loja.py                # Telefone, e-mail e dados legais da loja
 ├── produtos.json          # Os produtos (um por linha)
 ├── importar_catalogo.py   # Traz produtos e fotos do catálogo antigo
+├── cadastrar_produto.py   # Cadastra um produto novo, com perguntas
+├── .github/workflows/     # Testes automáticos no GitHub (a cada push e Pull Request)
 ├── requirements.txt       # Dependências do site
 ├── requirements-dev.txt   # Dependências para testar
 ├── tests/                 # Testes automáticos (pytest)
@@ -139,7 +141,9 @@ python -m pytest
 
 ## 6. Como adicionar produtos
 
-Os produtos ficam em `produtos.json`. Para cadastrar um novo:
+**Jeito fácil:** na pasta do site, rode `python cadastrar_produto.py`. O programa pergunta nome, categoria, descrição, preço e a foto, converte a foto e grava o produto. Só grava depois do seu "s".
+
+**Jeito manual:** os produtos ficam em `produtos.json`. Para cadastrar um novo:
 
 1. Salve a foto em `static/produtos/` (de preferência WebP, até 640 px de lado).
 2. Copie um bloco `{ ... }`, cole no fim da lista e coloque uma vírgula depois do bloco anterior.
