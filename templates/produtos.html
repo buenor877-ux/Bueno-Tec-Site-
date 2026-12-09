@@ -33,7 +33,7 @@
         <!-- FILTRO POR CATEGORIA -->
         <nav class="filtros-categorias" aria-label="Filtrar por categoria">
             <a href="{{ url_for('produtos') }}" class="chip-categoria {{ 'ativo' if not categoria and not busca else '' }}">Todos</a>
-            {% for c, imagem in categorias %}
+            {% for c, quantidade in categorias %}
             <a href="{{ url_for('produtos', categoria=c) }}" class="chip-categoria {{ 'ativo' if c == categoria else '' }}">{{ c }}</a>
             {% endfor %}
         </nav>

@@ -7,7 +7,7 @@ import random
 
 from flask import Flask, abort, jsonify, render_template, request, url_for
 
-from catalogo import carregar_produtos, categorias_com_produtos, filtrar, numeros_de_pagina
+from catalogo import ICONES, carregar_produtos, categorias_com_produtos, filtrar, numeros_de_pagina
 from loja import LOJA
 
 app = Flask(__name__)
@@ -73,15 +73,17 @@ def precos():
     return resposta
 
 
-# PÁGINA INICIAL (mostra 4 produtos mais vendidos, sorteados a cada visita)
+# PÁGINA INICIAL (mostra 6 produtos mais vendidos, sorteados a cada visita)
 @app.route("/")
 def inicio():
     candidatos = [p for p in PRODUTOS if p.get("mais_vendido")] or PRODUTOS
-    destaque = random.sample(candidatos, min(4, len(candidatos)))
+    sorteados = random.sample(candidatos, min(6, len(candidatos)))
     return render_template(
         "index.html",
-        produtos=destaque,
+        vitrine=sorteados[:2],       # as duas fotos grandes do topo
+        produtos=sorteados[2:],      # "Produtos em destaque"
         categorias=categorias_com_produtos(PRODUTOS),
+        icones=ICONES,
     )
 
 
