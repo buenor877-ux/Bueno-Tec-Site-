@@ -185,3 +185,24 @@ def test_ordenar_por_menor_preco(pagina):
         for t in pagina.locator(".card-produto .preco-produto").all_inner_texts()
     ]
     assert precos == sorted(precos)
+
+
+def test_busca_sugere_produtos_e_abre_a_pagina(pagina):
+    alvo = PRODUTOS[0]
+    abrir_lista(pagina, "/sobre")
+    pagina.fill("#campoBusca", alvo["nome"].split()[0].lower())
+    pagina.wait_for_selector(".sugestoes li")
+
+    assert 1 <= pagina.locator(".sugestoes li").count() <= 6
+    pagina.locator(f".sugestoes li[data-id='{alvo['id']}']").first.click() if pagina.locator(
+        f".sugestoes li[data-id='{alvo['id']}']"
+    ).count() else pagina.locator(".sugestoes li").first.click()
+    pagina.wait_for_url("**/produto/**")
+
+
+def test_busca_sem_correspondencia_nao_mostra_sugestoes(pagina):
+    abrir_lista(pagina, "/sobre")
+    pagina.fill("#campoBusca", "xyzabc")
+    pagina.wait_for_timeout(500)
+
+    assert pagina.is_hidden(".sugestoes")
