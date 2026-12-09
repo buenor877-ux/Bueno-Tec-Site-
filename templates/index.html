@@ -6,35 +6,48 @@
 
     {% from "_componentes.html" import card_produto %}
 
-    <!-- BANNER -->
-    <section class="banner-principal" id="inicio">
+    <!-- TOPO -->
+    <section class="hero" id="inicio">
 
-        <h1>Produtos úteis com preço que cabe no seu bolso</h1>
-        <p>Mais de 2 anos oferecendo praticidade e bom atendimento. Confira os produtos selecionados da Bueno TEC.</p>
+        <div class="hero-conteudo">
 
-        <a href="{{ url_for('produtos') }}" class="botao-banner">Ver produtos</a>
+            <div>
+                <span class="sobretitulo">Tecnologia e praticidade</span>
+                <h1>Produtos úteis, escolhidos <em>para o seu dia.</em></h1>
+                <p>Escolha no site e finalize o pedido pelo WhatsApp.</p>
+
+                <div class="hero-botoes">
+                    <a href="{{ url_for('produtos') }}" class="botao-banner">Ver produtos</a>
+                    <a href="https://wa.me/{{ loja.whatsapp }}?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Bueno%20TEC."
+                        class="botao-banner botao-contorno" target="_blank" rel="noopener">Falar no WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="hero-vitrine">
+                {% for p in vitrine %}
+                <a href="{{ url_for('produto', id_produto=p.id) }}" aria-label="{{ p.nome }}">
+                    <img src="{{ url_for('static', filename=p.imagem) }}" alt="{{ p.nome }}"
+                        width="{{ p.largura or 640 }}" height="{{ p.altura or 640 }}" fetchpriority="high">
+                </a>
+                {% endfor %}
+            </div>
+
+        </div>
 
     </section>
+
     <!-- CATEGORIAS -->
     <section class="categorias" id="categorias">
 
-        <div class="cabecalho-categorias">
-            <h2 class="titulo-secao">
-                Categorias
-            </h2>
-        </div>
+        <h2 class="titulo-secao">Categorias</h2>
 
         <div class="grade-categorias">
 
-            {% for nome, imagem in categorias %}
+            {% for nome, quantidade in categorias %}
             <a href="{{ url_for('produtos', categoria=nome) }}" class="card-categoria">
-                <div class="imagem-container">
-                    <img src="{{ url_for('static', filename=imagem) }}" alt="{{ nome }}" loading="lazy">
-                </div>
-
-                <span class="legenda-categoria">
-                    {{ nome }}
-                </span>
+                <svg viewBox="0 0 24 24" aria-hidden="true">{{ icones[nome] }}</svg>
+                <span class="legenda-categoria">{{ nome }}</span>
+                <small>{{ quantidade }} produtos</small>
             </a>
             {% endfor %}
 

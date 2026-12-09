@@ -5,6 +5,7 @@ import pytest
 
 from catalogo import (
     CATEGORIAS,
+    ICONES,
     PASTA_STATIC,
     carregar_produtos,
     categorias_com_produtos,
@@ -78,10 +79,13 @@ def test_categoria_sem_produto_nao_aparece():
     assert [nome for nome, _ in categorias_com_produtos(so_pet)] == ["Pet"]
 
 
-def test_foto_da_categoria_e_de_um_produto_dela():
-    imagens = {p["imagem"]: p["categoria"] for p in PRODUTOS}
-    for nome, imagem in categorias_com_produtos(PRODUTOS):
-        assert imagens[imagem] == nome
+def test_categoria_traz_a_quantidade_de_produtos():
+    for nome, quantidade in categorias_com_produtos(PRODUTOS):
+        assert quantidade == sum(1 for p in PRODUTOS if p["categoria"] == nome)
+
+
+def test_toda_categoria_tem_icone():
+    assert set(ICONES) == set(CATEGORIAS)
 
 
 @pytest.mark.parametrize(
