@@ -358,6 +358,57 @@
         );
     }
 
+    // ------------------------------------------------------
+    // PEDIDO: regras de entrega e pagamento
+    //   Céu Azul até Medianeira: entrega pessoal (dinheiro, débito ou crédito)
+    //   Outras cidades: Correios, sem frete, somente Pix
+    // ------------------------------------------------------
+
+    const formPedido = document.querySelector('#formPedido');
+    const pagamentoLocal = document.querySelector('#pagamentoLocal');
+    const avisoEntrega = document.querySelector('#avisoEntrega');
+
+    const TEXTO_PESSOAL = 'Entrego pessoalmente. Você paga na entrega.';
+    const TEXTO_CORREIOS = 'Envio pelos Correios, sem cobrar frete. Pagamento somente por Pix.';
+
+    function entregaEscolhida() {
+        return formPedido.elements.entrega.value;
+    }
+
+    function atualizarFormulario() {
+        const pessoal = entregaEscolhida() === 'pessoal';
+        pagamentoLocal.hidden = !pessoal;
+        avisoEntrega.textContent = pessoal ? TEXTO_PESSOAL : TEXTO_CORREIOS;
+    }
+
+    function montarPedido(nome, cidade, entrega, pagamento) {
+
+        const itens = carrinho.map(function (item) {
+            return '• ' + item.quantidade + 'x ' + produtos[item.id][0] +
+                ' - ' + reais(centavos(item));
+        });
+
+        const linhas = [
+            'Olá! Gostaria de fazer este pedido na Bueno TEC:',
+            '',
+            itens.join('\n'),
+            '',
+            'Total: ' + reais(totalEmCentavos()),
+            '',
+            'Nome: ' + nome,
+            'Cidade: ' + cidade
+        ];
+
+        if (entrega === 'pessoal') {
+            linhas.push('Entrega: pessoal', 'Pagamento: ' + pagamento);
+        } else {
+            linhas.push('Entrega: Correios (sem frete)', 'Pagamento: Pix');
+        }
+
+        return linhas.join('\n');
+
+    }
+
     botaoFinalizar.addEventListener('click', function () {
 
         if (carrinho.length === 0) {
@@ -365,7 +416,7 @@
             return;
         }
 
-        // sempre confere os preços antes de montar o pedido
+        // confere os preços antes de abrir o pedido
         baixarPrecos().then(function () {
 
             if (carrinho.length === 0) {
@@ -373,19 +424,32 @@
                 return;
             }
 
-            const itens = carrinho.map(function (item) {
-                return '• ' + item.quantidade + 'x ' + produtos[item.id][0] +
-                    ' - ' + reais(centavos(item));
-            });
-
-            abrirWhatsApp(
-                'Olá! Gostaria de fazer este pedido na Bueno TEC:\n\n' +
-                itens.join('\n') +
-                '\n\nTotal: ' + reais(totalEmCentavos()) +
-                '\n\nPode me confirmar a disponibilidade e as formas de pagamento e entrega?'
-            );
+            botaoFinalizar.hidden = true;
+            formPedido.hidden = false;
+            atualizarFormulario();
+            document.querySelector('#pedidoNome').focus();
 
         }).catch(avisarFalhaDeConexao);
+
+    });
+
+    formPedido.addEventListener('change', atualizarFormulario);
+
+    formPedido.addEventListener('submit', function (evento) {
+
+        evento.preventDefault();
+
+        if (carrinho.length === 0 || !produtos) {
+            avisar('Seu carrinho está vazio.');
+            return;
+        }
+
+        abrirWhatsApp(montarPedido(
+            document.querySelector('#pedidoNome').value.trim(),
+            document.querySelector('#pedidoCidade').value.trim(),
+            entregaEscolhida(),
+            formPedido.elements.pagamento.value
+        ));
 
     });
 
