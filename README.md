@@ -84,6 +84,7 @@ Bueno-Tec-Site/
 ├── produtos.json          # Os produtos (um por linha)
 ├── importar_catalogo.py   # Traz produtos e fotos do catálogo antigo
 ├── cadastrar_produto.py   # Cadastra um produto novo, com perguntas
+├── tests/test_javascript.py # Testa o carrinho e o pedido num Chrome de verdade (Playwright)
 ├── .github/workflows/     # Testes automáticos no GitHub (a cada push e Pull Request)
 ├── requirements.txt       # Dependências do site
 ├── requirements-dev.txt   # Dependências para testar
