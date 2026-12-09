@@ -130,3 +130,35 @@ def test_carrinho_tem_formulario_de_pedido_com_as_regras(cliente):
     for texto in ("Céu Azul até Medianeira", "Outra cidade", "Cartão de débito", "Cartão de crédito", "Dinheiro"):
         assert texto in html
     assert "Boleto" not in html
+
+
+def test_ordenar_por_preco(cliente):
+    from app import ORDENACOES
+
+    html = cliente.get("/produtos", query_string={"ordem": "menor"}).text
+    mais_barato = min(PRODUTOS, key=lambda p: p["preco"])
+
+    assert mais_barato["nome"] in html
+    assert 'value="menor" selected' in html
+    assert "ordem=menor" in html  # a paginação mantém a ordem
+    assert set(ORDENACOES) == {"menor", "maior", "nome"}
+
+
+def test_ordem_invalida_e_ignorada(cliente):
+    resposta = cliente.get("/produtos", query_string={"ordem": "xyz"})
+
+    assert resposta.status_code == 200
+    assert "ordem=xyz" not in resposta.text
+
+
+def test_link_para_pular_ao_conteudo(cliente):
+    html = cliente.get("/").text
+
+    assert 'href="#conteudo"' in html
+    assert 'id="conteudo"' in html
+
+
+def test_nenhum_html_usa_javascript_dentro_da_tag(cliente):
+    # a política de segurança (CSP) bloqueia onchange="..." e parecidos
+    for endereco in ("/", "/produtos", "/contato"):
+        assert not re.search(r"\son[a-z]+=", cliente.get(endereco).text)
