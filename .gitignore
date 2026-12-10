@@ -19,3 +19,8 @@ Thumbs.db
 
 # Testes
 .pytest_cache/
+
+# Planilhas (têm custo: nunca enviar ao GitHub)
+*.xlsx
+*.xls
+*.csv
