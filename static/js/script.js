@@ -476,6 +476,124 @@
     }
 
 
+    // ------------------------------------------------------
+    // SUGESTÕES NA BUSCA
+    // Usa a mesma lista de nomes do carrinho (baixada só quando
+    // a pessoa começa a digitar).
+    // ------------------------------------------------------
+
+    const campoBusca = document.querySelector('#campoBusca');
+
+    function simplificar(texto) {
+        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function palavrasDe(texto) {
+        return simplificar(texto).split(/\s+/).filter(Boolean).map(function (p) {
+            return p.length > 3 ? p.replace(/s$/, '') : p;
+        });
+    }
+
+    if (campoBusca) {
+
+        const caixa = criar('ul', 'sugestoes');
+        let ativa = -1;
+
+        caixa.id = 'sugestoesBusca';
+        caixa.setAttribute('role', 'listbox');
+        caixa.hidden = true;
+        campoBusca.parentElement.append(caixa);
+        campoBusca.setAttribute('aria-controls', 'sugestoesBusca');
+
+        function fechar() {
+            caixa.hidden = true;
+            ativa = -1;
+        }
+
+        function marcar(indice) {
+            const itens = caixa.children;
+            ativa = (indice + itens.length) % itens.length;
+            Array.from(itens).forEach(function (item, i) {
+                item.classList.toggle('ativa', i === ativa);
+                item.setAttribute('aria-selected', String(i === ativa));
+            });
+        }
+
+        function mostrar() {
+
+            const palavras = palavrasDe(campoBusca.value);
+
+            caixa.replaceChildren();
+            ativa = -1;
+
+            if (!produtos || palavras.length === 0) {
+                caixa.hidden = true;
+                return;
+            }
+
+            Object.keys(produtos).filter(function (id) {
+                const nome = simplificar(produtos[id][0]);
+                return palavras.every(function (p) { return nome.includes(p); });
+            }).slice(0, 6).forEach(function (id) {
+
+                const item = criar('li', '', produtos[id][0]);
+
+                item.setAttribute('role', 'option');
+                item.dataset.id = id;
+                caixa.append(item);
+
+            });
+
+            caixa.hidden = caixa.children.length === 0;
+
+        }
+
+        campoBusca.addEventListener('input', function () {
+            baixarPrecos().then(mostrar).catch(fechar);
+        });
+
+        campoBusca.addEventListener('keydown', function (evento) {
+
+            if (caixa.hidden) {
+                return;
+            }
+
+            if (evento.key === 'ArrowDown') {
+                evento.preventDefault();
+                marcar(ativa + 1);
+            } else if (evento.key === 'ArrowUp') {
+                evento.preventDefault();
+                marcar(ativa - 1);
+            } else if (evento.key === 'Enter' && ativa >= 0) {
+                evento.preventDefault();
+                window.location.href = config.produto + caixa.children[ativa].dataset.id;
+            } else if (evento.key === 'Escape') {
+                fechar();
+            }
+
+        });
+
+        // mousedown (e não click) para vencer o "perder o foco" do campo
+        caixa.addEventListener('mousedown', function (evento) {
+
+            const item = evento.target.closest('li');
+
+            if (item) {
+                evento.preventDefault();
+                window.location.href = config.produto + item.dataset.id;
+            }
+
+        });
+
+        document.addEventListener('click', function (evento) {
+            if (!evento.composedPath().includes(campoBusca.parentElement)) {
+                fechar();
+            }
+        });
+
+    }
+
+
     // trocar a ordem da lista envia o formulário na hora
     // (o site não permite JavaScript escrito dentro do HTML)
     const campoOrdem = document.querySelector('#ordem');

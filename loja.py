@@ -7,8 +7,8 @@ Tudo o que for escrito aqui fica público, inclusive no GitHub.
 
 LOJA = {
     "nome": "Bueno TEC",
-    "responsavel": "",   # nome completo ou razão social
-    "documento": "",     # CNPJ ou CPF
+    "responsavel": "Leonardo",   # nome completo ou razão social
+    "documento": "54.597.627/0001-09",     # CNPJ ou CPF
     "endereco": "",      # rua, número, cidade, estado e CEP
     "telefone": "(45) 99807-6217",
     "whatsapp": "5545998076217",

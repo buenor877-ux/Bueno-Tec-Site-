@@ -46,7 +46,7 @@ def test_pagina_aponta_para_os_precos_e_nao_leva_a_lista_inteira(cliente):
     html = cliente.get("/").text
     dados = dados_da_pagina(html)
 
-    assert dados == {"whatsapp": LOJA["whatsapp"], "precos": "/precos.json"}
+    assert dados == {"whatsapp": LOJA["whatsapp"], "precos": "/precos.json", "produto": "/produto/"}
     assert len(html) < 60_000  # a página não carrega os 505 preços
 
 
@@ -111,11 +111,15 @@ def test_politica_informa_prazo_de_desistencia(cliente):
 
 
 def test_dados_legais_aparecem_quando_preenchidos(cliente, monkeypatch):
+    monkeypatch.setitem(LOJA, "documento", "00.000.000/0000-00")
+    assert "00.000.000/0000-00" in cliente.get("/politicas").text
+
+    monkeypatch.setitem(LOJA, "documento", "")
     assert "CNPJ/CPF" not in cliente.get("/politicas").text
 
-    monkeypatch.setitem(LOJA, "documento", "00.000.000/0000-00")
 
-    assert "00.000.000/0000-00" in cliente.get("/politicas").text
+def test_cnpj_da_loja_aparece_no_rodape(cliente):
+    assert LOJA["documento"] in cliente.get("/").text
 
 
 def test_formato_de_preco():

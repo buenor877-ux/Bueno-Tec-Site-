@@ -60,7 +60,11 @@ def proteger(resposta):
 # Informações disponíveis em todos os templates
 @app.context_processor
 def dados_comuns():
-    dados_carrinho = {"whatsapp": LOJA["whatsapp"], "precos": url_for("precos")}
+    dados_carrinho = {
+        "whatsapp": LOJA["whatsapp"],
+        "precos": url_for("precos"),
+        "produto": url_for("produto", id_produto="CODIGO").replace("CODIGO", ""),
+    }
     return {"loja": LOJA, "dados_carrinho": dados_carrinho}
 
 

@@ -2103,3 +2103,52 @@ textarea:focus-visible {
     outline: 2px solid var(--azul-logo);
     outline-offset: 2px;
 }
+
+
+/* SUGESTÕES NA BUSCA */
+.busca-container {
+    position: relative;
+}
+
+.sugestoes {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 950;
+    list-style: none;
+    overflow: hidden;
+    border: 1px solid #303640;
+    border-radius: 8px;
+    background-color: var(--bg-cards);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+.sugestoes[hidden] {
+    display: none;
+}
+
+.sugestoes li {
+    padding: 11px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.sugestoes li:hover,
+.sugestoes li.ativa {
+    background-color: rgba(0, 180, 216, 0.14);
+    color: var(--azul-logo);
+}
+
+/* TABLET: logo, busca e carrinho na mesma linha */
+@media (min-width: 601px) and (max-width: 900px) {
+    .cabecalho-principal {
+        flex-wrap: nowrap;
+        gap: 14px;
+    }
+
+    .busca-container {
+        order: 0;
+        width: auto;
+    }
+}
