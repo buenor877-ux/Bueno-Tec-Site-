@@ -102,6 +102,7 @@ def test_cabecalhos_de_seguranca(cliente):
     cabecalhos = cliente.get("/").headers
 
     assert "default-src 'self'" in cabecalhos["Content-Security-Policy"]
+    assert "Strict-Transport-Security" not in cabecalhos  # só em HTTPS
     assert cabecalhos["X-Content-Type-Options"] == "nosniff"
     assert cabecalhos["X-Frame-Options"] == "DENY"
 
@@ -166,3 +167,39 @@ def test_nenhum_html_usa_javascript_dentro_da_tag(cliente):
     # a política de segurança (CSP) bloqueia onchange="..." e parecidos
     for endereco in ("/", "/produtos", "/contato"):
         assert not re.search(r"\son[a-z]+=", cliente.get(endereco).text)
+
+
+def test_fontes_vem_do_proprio_site(cliente):
+    html = cliente.get("/").text
+    css = cliente.get("/static/css/style.css").text
+
+    assert "fonts.googleapis" not in html and "fonts.gstatic" not in html
+    assert "../fontes/inter.woff2" in css
+
+
+def test_https_obrigatorio_quando_a_visita_vem_por_https(cliente):
+    resposta = cliente.get("/", headers={"X-Forwarded-Proto": "https"})
+    assert resposta.headers["Strict-Transport-Security"] == "max-age=31536000"
+
+
+def test_arquivos_estaticos_ficam_guardados_e_tem_versao(cliente):
+    html = cliente.get("/").text
+    endereco = re.search(r'href="(/static/css/style\.css\?v=[0-9a-f]{10})"', html).group(1)
+
+    resposta = cliente.get(endereco)
+    assert "max-age=31536000" in resposta.headers["Cache-Control"]
+
+
+def test_contador_de_visitas_desligado_por_padrao(cliente):
+    resposta = cliente.get("/")
+
+    assert "cloudflareinsights" not in resposta.text
+    assert "cloudflareinsights" not in resposta.headers["Content-Security-Policy"]
+
+
+def test_contador_de_visitas_ligado_libera_so_a_cloudflare(cliente, monkeypatch):
+    monkeypatch.setitem(LOJA, "cloudflare_analytics", "abc123")
+    resposta = cliente.get("/")
+
+    assert '"token": "abc123"' in resposta.text
+    assert "https://static.cloudflareinsights.com" in resposta.headers["Content-Security-Policy"]

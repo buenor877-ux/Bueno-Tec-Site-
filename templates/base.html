@@ -19,11 +19,8 @@
     <!-- ÍCONE DA ABA DO NAVEGADOR -->
     <link rel="icon" type="image/png" href="{{ url_for('static', filename='imagens/favicon.png') }}">
 
-    <!-- FONTES: Rajdhani (títulos, menu, botões) e Inter (textos) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@500;600;700&display=swap"
-        rel="stylesheet">
+    <!-- FONTES: Rajdhani (títulos, menu, botões) e Inter (textos), servidas pelo próprio site -->
+    <link rel="preload" href="{{ url_for('static', filename='fontes/inter.woff2') }}" as="font" type="font/woff2" crossorigin>
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
@@ -254,6 +251,12 @@
 
     <script type="application/json" id="dadosLoja">{{ dados_carrinho | tojson }}</script>
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    {% if loja.cloudflare_analytics %}
+    <!-- Contador de visitas da Cloudflare (sem cookies) -->
+    <script defer src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon='{{ {"token": loja.cloudflare_analytics} | tojson }}'></script>
+    {% endif %}
 
 </body>
 

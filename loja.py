@@ -13,4 +13,7 @@ LOJA = {
     "telefone": "(45) 99807-6217",
     "whatsapp": "5545998076217",
     "email": "buenor877@gmail.com",
+    # Código do "Web Analytics" da Cloudflare (painel da Cloudflare > Analytics > Web Analytics).
+    # Vazio = sem contador de visitas. Esse código é público, não é senha.
+    "cloudflare_analytics": "",
 }

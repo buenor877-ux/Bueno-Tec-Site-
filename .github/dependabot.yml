@@ -1,0 +1,16 @@
+# Dependabot: toda segunda-feira confere se há versão nova (ou com falha de
+# segurança corrigida) dos pacotes Python e das ações do GitHub, e abre um
+# Pull Request. Os testes rodam no PR; só faça o merge se passarem.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday

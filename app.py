@@ -2,15 +2,27 @@
 
 Produtos: produtos.json   |   Categorias e busca: catalogo.py   |   Dados da loja: loja.py
 """
+import hashlib
 import os
 import random
+from pathlib import Path
 
 from flask import Flask, abort, jsonify, render_template, request, url_for
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from catalogo import ICONES, carregar_produtos, categorias_com_produtos, filtrar, numeros_de_pagina
 from loja import LOJA
 
 app = Flask(__name__)
+
+# Na hospedagem o site fica atrás de um "proxy" (ex.: Cloudflare), que avisa se a
+# visita veio por HTTPS. Isto faz o Flask entender esse aviso.
+app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1)
+
+# CSS, JS, fotos e fontes ficam guardados no navegador (e no CDN) por 1 ano.
+# Para o cliente receber a versão nova quando um arquivo muda, o endereço leva
+# um "?v=" com a impressão digital do arquivo (veja versao_do_arquivo abaixo).
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 365 * 24 * 3600
 
 PRODUTOS = carregar_produtos()
 PRODUTOS_POR_ID = {p["id"]: p for p in PRODUTOS}
@@ -31,30 +43,61 @@ ORDENACOES = {
 
 # Cabeçalhos de proteção enviados em todas as respostas.
 # A "Content-Security-Policy" só deixa o navegador carregar arquivos do próprio
-# site e as fontes do Google.
-CABECALHOS_DE_SEGURANCA = {
-    "Content-Security-Policy": (
+# site (e, se ligado, o contador de visitas da Cloudflare).
+def politica_de_seguranca():
+    scripts = "'self'"
+    conexoes = "'self'"
+    if LOJA.get("cloudflare_analytics"):
+        scripts += " https://static.cloudflareinsights.com"
+        conexoes += " https://cloudflareinsights.com"
+    return (
         "default-src 'self'; "
-        "style-src 'self' https://fonts.googleapis.com; "
-        "font-src https://fonts.gstatic.com; "
+        f"script-src {scripts}; "
+        f"connect-src {conexoes}; "
         "img-src 'self' data:; "
         "object-src 'none'; "
         "base-uri 'self'; "
         "form-action 'self'; "
         "frame-ancestors 'none'"
-    ),
+    )
+
+
+CABECALHOS_DE_SEGURANCA = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 }
 
+# HTTPS obrigatório por 1 ano. Só é enviado quando a visita já veio por HTTPS,
+# então não atrapalha o teste no computador (http://127.0.0.1).
+HSTS = "max-age=31536000"
+
 
 @app.after_request
 def proteger(resposta):
+    resposta.headers.setdefault("Content-Security-Policy", politica_de_seguranca())
     for nome, valor in CABECALHOS_DE_SEGURANCA.items():
         resposta.headers.setdefault(nome, valor)
+    if request.is_secure:
+        resposta.headers.setdefault("Strict-Transport-Security", HSTS)
     return resposta
+
+
+_VERSOES = {}
+
+
+@app.url_defaults
+def versao_do_arquivo(endpoint, valores):
+    """Acrescenta ?v=<impressão digital> aos endereços de static/."""
+    if endpoint != "static" or "filename" not in valores:
+        return
+    nome = valores["filename"]
+    if nome not in _VERSOES:
+        caminho = Path(app.static_folder) / nome
+        _VERSOES[nome] = hashlib.sha256(caminho.read_bytes()).hexdigest()[:10] if caminho.is_file() else None
+    if _VERSOES[nome]:
+        valores["v"] = _VERSOES[nome]
 
 
 # Informações disponíveis em todos os templates
