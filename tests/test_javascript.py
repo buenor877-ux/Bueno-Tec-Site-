@@ -10,6 +10,7 @@ from urllib.parse import unquote
 import pytest
 
 playwright_sync = pytest.importorskip("playwright.sync_api")
+expect = playwright_sync.expect
 
 from werkzeug.serving import make_server
 
@@ -58,7 +59,8 @@ def abrir_lista(pagina, caminho="/produtos"):
 
 def adicionar_primeiro(pagina):
     pagina.locator(".botao-adicionar").first.click()
-    pagina.wait_for_function("document.querySelector('.contador-carrinho').textContent !== '0'")
+    # espera pelo texto (wait_for_function com texto é bloqueado pela CSP do site)
+    expect(pagina.locator(".contador-carrinho")).not_to_have_text("0")
 
 
 def carrinho_salvo(pagina):
@@ -114,7 +116,7 @@ def test_produto_removido_do_catalogo_some_do_carrinho(pagina):
         f"localStorage.setItem('{CHAVE}', JSON.stringify([{{id: 'produto-que-nao-existe', quantidade: 2}}]))"
     )
     pagina.reload()
-    pagina.wait_for_function("document.querySelector('.contador-carrinho').textContent === '0'")
+    expect(pagina.locator(".contador-carrinho")).to_have_text("0")
 
     assert carrinho_salvo(pagina) == []
 
