@@ -84,6 +84,7 @@ Bueno-Tec-Site/
 ├── produtos.json          # Os produtos (um por linha)
 ├── importar_catalogo.py   # Traz produtos e fotos do catálogo antigo
 ├── cadastrar_produto.py   # Cadastra um produto novo, com perguntas
+├── importar_planilha.py   # Cadastra e atualiza preços em lote por planilha Excel
 ├── tests/test_javascript.py # Testa o carrinho e o pedido num Chrome de verdade (Playwright)
 ├── .github/workflows/     # Testes automáticos no GitHub (a cada push e Pull Request)
 ├── requirements.txt       # Dependências do site
@@ -142,7 +143,18 @@ python -m pytest
 
 ## 6. Como adicionar produtos
 
-**Jeito fácil:** na pasta do site, rode `python cadastrar_produto.py`. O programa pergunta nome, categoria, descrição, preço e a foto, converte a foto e grava o produto. Só grava depois do seu "s".
+**Muitos produtos de uma vez (planilha):** use `importar_planilha.py`. A planilha tem o custo, então fica no seu computador (o `.gitignore` impede que vá ao GitHub); o custo serve só para avisar margens abaixo do mínimo.
+
+```text
+python importar_planilha.py modelo   "C:/Bueno/produtos.xlsx"                     # planilha vazia
+python importar_planilha.py exportar "C:/Bueno/catalogo.xlsx"                     # catálogo atual, para mudar preços
+python importar_planilha.py conferir "C:/Bueno/produtos.xlsx" "C:/Bueno/fotos"    # mostra o que muda, não grava
+python importar_planilha.py gravar   "C:/Bueno/produtos.xlsx" "C:/Bueno/fotos"    # grava
+```
+
+Linha sem código = produto novo (precisa de foto e descrição). Linha com código = atualiza esse produto. Se houver qualquer erro, nada é gravado.
+
+**Um produto só:** na pasta do site, rode `python cadastrar_produto.py`. O programa pergunta nome, categoria, descrição, preço e a foto, converte a foto e grava o produto. Só grava depois do seu "s".
 
 **Jeito manual:** os produtos ficam em `produtos.json`. Para cadastrar um novo:
 
