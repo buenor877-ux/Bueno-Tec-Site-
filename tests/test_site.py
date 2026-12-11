@@ -203,3 +203,11 @@ def test_contador_de_visitas_ligado_libera_so_a_cloudflare(cliente, monkeypatch)
 
     assert '"token": "abc123"' in resposta.text
     assert "https://static.cloudflareinsights.com" in resposta.headers["Content-Security-Policy"]
+
+
+def test_pagina_do_produto_mostra_prazo(cliente, monkeypatch):
+    p = PRODUTOS[0]
+    assert f"Envio em até {LOJA['prazo_padrao']} dias úteis" in cliente.get(f"/produto/{p['id']}").text
+
+    monkeypatch.setitem(p, "prazo", 15)
+    assert "Envio em até 15 dias úteis" in cliente.get(f"/produto/{p['id']}").text

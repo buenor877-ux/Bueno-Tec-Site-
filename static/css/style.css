@@ -2188,3 +2188,11 @@ textarea:focus-visible {
         width: auto;
     }
 }
+
+
+/* PRAZO DE ENVIO (página do produto) */
+.prazo-envio {
+    margin: 6px 0 14px;
+    color: var(--texto-mutado);
+    font-size: 14px;
+}

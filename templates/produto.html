@@ -33,6 +33,8 @@
 
                 <strong class="preco-produto">{{ p.preco | brl }}</strong>
 
+                <p class="prazo-envio">Envio em até {{ p.prazo or loja.prazo_padrao }} dias úteis após a confirmação do pedido.</p>
+
                 <p class="produto-descricao">{{ p.descricao }}</p>
 
                 {% if p.especificacoes %}
