@@ -10,10 +10,18 @@ from pathlib import Path
 from flask import Flask, abort, jsonify, render_template, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from catalogo import ICONES, carregar_produtos, categorias_com_produtos, filtrar, numeros_de_pagina
+from catalogo import (
+    ICONES,
+    carregar_produtos,
+    categorias_com_produtos,
+    filtrar,
+    numeros_de_pagina,
+)
 from loja import LOJA
 
-app = Flask(__name__)
+# O site não tem formulários nem rotas que recebem dados (só GET), então não há
+# nada para a proteção CSRF proteger. O pedido é fechado pelo WhatsApp.
+app = Flask(__name__)  # NOSONAR
 
 # Na hospedagem o site fica atrás de um "proxy" (ex.: Cloudflare), que avisa se a
 # visita veio por HTTPS. Isto faz o Flask entender esse aviso.
@@ -120,7 +128,7 @@ def formatar_real(valor):
 
 
 # PREÇOS ATUAIS (o carrinho confere nome e preço aqui antes de montar o pedido)
-@app.route("/precos.json")
+@app.get("/precos.json")
 def precos():
     resposta = jsonify(PRECOS)
     resposta.headers["Cache-Control"] = "public, max-age=300"
@@ -128,7 +136,7 @@ def precos():
 
 
 # PÁGINA INICIAL (mostra 6 produtos mais vendidos, sorteados a cada visita)
-@app.route("/")
+@app.get("/")
 def inicio():
     candidatos = [p for p in PRODUTOS if p.get("mais_vendido")] or PRODUTOS
     sorteados = random.sample(candidatos, min(6, len(candidatos)))
@@ -143,7 +151,7 @@ def inicio():
 
 # PÁGINA DE PRODUTOS
 # Aceita  /produtos?categoria=Casa  e  /produtos?busca=fone
-@app.route("/produtos")
+@app.get("/produtos")
 def produtos():
     categoria = request.args.get("categoria", "").strip()
     busca = request.args.get("busca", "").strip()
@@ -176,7 +184,7 @@ def produtos():
 
 
 # PÁGINA DE UM PRODUTO (dá para mandar o link para o cliente)
-@app.route("/produto/<id_produto>")
+@app.get("/produto/<id_produto>")
 def produto(id_produto):
     item = PRODUTOS_POR_ID.get(id_produto)
     if item is None:
@@ -191,19 +199,19 @@ def produto(id_produto):
 
 
 # PÁGINA SOBRE NÓS
-@app.route("/sobre")
+@app.get("/sobre")
 def sobre():
     return render_template("sobre.html")
 
 
 # PÁGINA DE CONTATO
-@app.route("/contato")
+@app.get("/contato")
 def contato():
     return render_template("contato.html")
 
 
 # TROCAS, DEVOLUÇÕES E PRIVACIDADE
-@app.route("/politicas")
+@app.get("/politicas")
 def politicas():
     return render_template("politicas.html")
 
