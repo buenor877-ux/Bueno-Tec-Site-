@@ -17,8 +17,11 @@ from catalogo import (
 PRODUTOS = carregar_produtos()
 
 
-def test_catalogo_tem_os_505_produtos():
-    assert len(PRODUTOS) == 505
+def test_catalogo_nao_perdeu_produtos():
+    # O catálogo só cresce: 505 produtos originais + os cadastrados depois.
+    assert len(PRODUTOS) >= 505
+    codigos = [p["codigo"] for p in PRODUTOS if p.get("codigo")]
+    assert len(codigos) == len(set(codigos))
 
 
 def test_todo_produto_tem_foto():
