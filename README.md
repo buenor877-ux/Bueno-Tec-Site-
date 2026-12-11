@@ -154,6 +154,10 @@ python importar_planilha.py gravar   "C:/Bueno/produtos.xlsx" "C:/Bueno/fotos"  
 
 Linha sem código = produto novo (precisa de foto e descrição). Linha com código = atualiza esse produto. Se houver qualquer erro, nada é gravado.
 
+- **Preço pelo markup:** deixe `preco` vazio e preencha `custo` (com o frete até você) e `markup` (ex.: 70 = 70% sobre o custo). O preço é calculado e termina em ,90.
+- **Prazo:** coluna `prazo` em dias úteis, por produto. Vazio = `prazo_padrao` do `loja.py` (10). Aparece na página do produto.
+- **Fornecedor:** `custo`, `markup` e `link_fornecedor` ficam só em `privado/fornecedores.json`, que está no `.gitignore`. O `exportar` traz esses dados de volta para a planilha.
+
 **Um produto só:** na pasta do site, rode `python cadastrar_produto.py`. O programa pergunta nome, categoria, descrição, preço e a foto, converte a foto e grava o produto. Só grava depois do seu "s".
 
 **Jeito manual:** os produtos ficam em `produtos.json`. Para cadastrar um novo:
